@@ -43,6 +43,10 @@ def _load_env(env_path: Path | None = None) -> None:
                 os.environ.setdefault(k.strip(), v.strip())
 
 
+class LLMAuthError(RuntimeError):
+    """Raised immediately for invalid/unauthorized credentials."""
+
+
 class _Account:
     """单个账号: 独立的 RPM 滑动窗口。"""
 
@@ -127,6 +131,11 @@ class LLM:
                 self._last_usage = data.get("usage")
                 return data["choices"][0]["message"]["content"] or ""
             except Exception as e:                       # noqa: BLE001
+                response = getattr(e, "response", None)
+                if response is not None and response.status_code in (401, 403):
+                    raise LLMAuthError(
+                        f"LLM authentication failed ({response.status_code}) for {acc.url}"
+                    ) from e
                 last_err = e
                 time.sleep(min(2 * (attempt + 1), 5))    # 429 时 _acquire 会自动换号
         raise RuntimeError(f"全部 {len(self.accounts)} 个账号调用失败（重试 {retries} 次/账号轮转）: {last_err}")

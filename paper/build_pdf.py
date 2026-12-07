@@ -2,8 +2,8 @@
 
 中文: 宋体正文/粗体标题; 英文: Times 正文, 非 Latin-1 字符(τ→①≈α≥⁹)回退宋体。
 用法:
-  /path/to/anaconda3/python3 paper/build_pdf.py                    # 中文 paper_zh.pdf
-  ... paper/build_pdf.py --lang en                                 # 英文 paper_en.pdf
+  uv run --with reportlab python paper/build_pdf.py                    # 中文 paper_zh.pdf
+  uv run --with reportlab python paper/build_pdf.py --lang en         # 英文 paper_en.pdf
 """
 import argparse
 import re

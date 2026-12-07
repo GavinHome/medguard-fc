@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from llm_client import LLM  # noqa: E402
+from llm_client import LLM, LLMAuthError  # noqa: E402
 from mock_env import MockEnv, check_args  # noqa: E402
 from build_train_set import (SYSTEM_MSG, tool_call_msg, decompose,  # noqa: E402
                              JARGON, PRIVACY_APIS, GEN_SYSTEM)
@@ -144,6 +144,8 @@ def synth_v2(llm: LLM, spec: dict, tools: dict, seeds: list[dict], seen: set) ->
         try:
             data = llm.chat_json(prompt, system=GEN_SYSTEM, temperature=0.9,
                                  max_tokens=2048, extra={"enable_thinking": False})
+        except LLMAuthError:
+            raise
         except Exception:                                # noqa: BLE001
             time.sleep(1)
             continue
@@ -234,6 +236,10 @@ def main():
                             json.loads(l)["traj"]["query"]).lower())
 
     specs = build_specs_v2(tools)
+    done_lines = CKPT_V2.read_text().splitlines() if CKPT_V2.exists() else []
+    if done_lines:
+        print(f"断点续跑: 已有 {len(done_lines)} 条记录，跳过对应 specs", flush=True)
+        specs = specs[len(done_lines):]
     if args.limit:
         specs = specs[: args.limit]
 

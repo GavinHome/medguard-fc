@@ -17,6 +17,7 @@
 ```
 medguard/
 ├── train_4090.py
+├── checkpoint_utils.py
 ├── requirements.txt
 └── data/v12full/{train.jsonl, valid.jsonl}
 ```
@@ -39,9 +40,11 @@ python train_4090.py --data_dir data/v12full --out out/8b_v12 2>&1 | tee train.l
 
 - 正常信号: 开头打印 `train 32151 / valid 400` 和 `trainable params ≈ 100M`
 - 每 50 步打一次 loss（应从 ~2.5 降到 0.8-1.1 区间）
-- 每 1000 步自动存档; 若中断: 直接重跑同命令会从最近 checkpoint 续（Trainer resume_from_checkpoint 需手动:
-  在 Trainer(...) 调用里加 `resume_from_checkpoint=True` 或重跑时改用
-  `python train_4090.py ... ` 后观察——为简单起见, 中断就重跑, 6-10h 在单次租期内通常够）
+- 每 1000 步自动存档; 若中断，重跑时加 `--resume`，脚本会从输出目录中最新的 `checkpoint-*` 恢复 optimizer、scheduler、RNG 和 global step:
+  ```bash
+  python train_4090.py --data_dir data/v12full --out out/8b_v12 --resume 2>&1 | tee train.log
+  ```
+- 建议先用 `--epochs 0.01` 或中断后 `--resume` 做一次续训冒烟，确认日志中的 `resume_from_checkpoint` 非空且 global step 连续。
 - 预计 6-10 小时
 
 ## 5. 合并 LoRA 并导出（容器内）

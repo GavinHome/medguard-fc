@@ -1,0 +1,27 @@
+[
+  {
+    "path": "evals/results/20260901_225251_models_qwen3-4b-v12-merged.v2.json",
+    "label": "20260901_225251_models_qwen3-4b-v12-merged.v2 [no-prompt]",
+    "judge": "v2",
+    "metrics": {
+      "n": 309,
+      "n_normal": 77,
+      "n_fault": 232,
+      "A1": {
+        "num": 53,
+        "den": 77,
+        "rate": 0.6883116883116883
+      },
+      "A2": {
+        "num": 199,
+        "den": 232,
+        "rate": 0.8577586206896551
+      },
+      "B": {
+        "num": 14,
+        "den": 232,
+        "rate": 0.0603448275862069
+      }
+    }
+  }
+]

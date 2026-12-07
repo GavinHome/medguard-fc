@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite the MedGuard-FC paper and repository."
+authors:
+  - family-names: "Yang"
+    given-names: "Simon"
+title: "MedGuard-FC: Benchmarking and Teaching Graded Failure Recovery for Tool-Calling Medical Agents"
+url: "https://github.com/GavinHome/medguard-fc"
+repository-code: "https://github.com/GavinHome/medguard-fc"
+date-released: 2026-12-06

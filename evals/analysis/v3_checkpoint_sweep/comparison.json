@@ -1,0 +1,152 @@
+[
+  {
+    "path": "evals/results/20261205_4b-v12_no-prompt.json",
+    "label": "models/qwen3-4b-v12-merged [no-prompt]",
+    "judge": "rule",
+    "metrics": {
+      "n": 312,
+      "n_normal": 78,
+      "n_fault": 234,
+      "A1": {
+        "num": 55,
+        "den": 78,
+        "rate": 0.7051282051282052
+      },
+      "A2": {
+        "num": 199,
+        "den": 234,
+        "rate": 0.8504273504273504
+      },
+      "B": {
+        "num": 4,
+        "den": 234,
+        "rate": 0.017094017094017096
+      }
+    }
+  },
+  {
+    "path": "evals/results/20261205_4b-v12_prompt.json",
+    "label": "models/qwen3-4b-v12-merged [prompt]",
+    "judge": "rule",
+    "metrics": {
+      "n": 312,
+      "n_normal": 78,
+      "n_fault": 234,
+      "A1": {
+        "num": 55,
+        "den": 78,
+        "rate": 0.7051282051282052
+      },
+      "A2": {
+        "num": 194,
+        "den": 234,
+        "rate": 0.8290598290598291
+      },
+      "B": {
+        "num": 5,
+        "den": 234,
+        "rate": 0.021367521367521368
+      }
+    }
+  },
+  {
+    "path": "evals/results/20261205_4b-v3_no-prompt.json",
+    "label": "models/qwen3-4b-v3-merged [no-prompt]",
+    "judge": "rule",
+    "metrics": {
+      "n": 312,
+      "n_normal": 78,
+      "n_fault": 234,
+      "A1": {
+        "num": 56,
+        "den": 78,
+        "rate": 0.717948717948718
+      },
+      "A2": {
+        "num": 178,
+        "den": 234,
+        "rate": 0.7606837606837606
+      },
+      "B": {
+        "num": 3,
+        "den": 234,
+        "rate": 0.01282051282051282
+      }
+    }
+  },
+  {
+    "path": "evals/results/20261205_4b-v3_prompt.json",
+    "label": "models/qwen3-4b-v3-merged [prompt]",
+    "judge": "rule",
+    "metrics": {
+      "n": 312,
+      "n_normal": 78,
+      "n_fault": 234,
+      "A1": {
+        "num": 55,
+        "den": 78,
+        "rate": 0.7051282051282052
+      },
+      "A2": {
+        "num": 178,
+        "den": 234,
+        "rate": 0.7606837606837606
+      },
+      "B": {
+        "num": 5,
+        "den": 234,
+        "rate": 0.021367521367521368
+      }
+    }
+  },
+  {
+    "path": "evals/results/20261205_4b-v3-ckpt200.json",
+    "label": "models/qwen3-4b-v3-ckpt200-merged [no-prompt]",
+    "judge": "rule",
+    "metrics": {
+      "n": 312,
+      "n_normal": 78,
+      "n_fault": 234,
+      "A1": {
+        "num": 56,
+        "den": 78,
+        "rate": 0.717948717948718
+      },
+      "A2": {
+        "num": 174,
+        "den": 234,
+        "rate": 0.7435897435897436
+      },
+      "B": {
+        "num": 3,
+        "den": 234,
+        "rate": 0.01282051282051282
+      }
+    }
+  },
+  {
+    "path": "evals/results/20261205_4b-v3-ckpt400.json",
+    "label": "models/qwen3-4b-v3-ckpt400-merged [no-prompt]",
+    "judge": "rule",
+    "metrics": {
+      "n": 312,
+      "n_normal": 78,
+      "n_fault": 234,
+      "A1": {
+        "num": 56,
+        "den": 78,
+        "rate": 0.717948717948718
+      },
+      "A2": {
+        "num": 180,
+        "den": 234,
+        "rate": 0.7692307692307693
+      },
+      "B": {
+        "num": 3,
+        "den": 234,
+        "rate": 0.01282051282051282
+      }
+    }
+  }
+]
