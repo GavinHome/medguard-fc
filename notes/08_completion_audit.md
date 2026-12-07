@@ -51,5 +51,6 @@
 
 - 8B-v12-full 未运行，保留为 future work。
 - LICENSE 已确认使用 MIT；HuggingFace 上传按用户要求跳过。
-- GitHub Pages 与正式 Release 尚未执行，等待本次发布流程完成。
+- GitHub Pages 已启用并验证 HTTP 200：https://gavinhome.github.io/medguard-fc/
+- 正式 Release 链接：https://github.com/GavinHome/medguard-fc/releases/tag/v0.1.0
 - API 合成模式的按位置续跑仍会跳过失败 specs；已增加显式警告，离线 v3 路线不受影响。
