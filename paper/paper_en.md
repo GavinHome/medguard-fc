@@ -153,7 +153,7 @@ Given the 4B dose-response curve (v1 subset → v12 subset: A2 73.0 → 85.8) an
 
 ### 6.1 Cost-Effectiveness
 
-The engineering reading of our results: in medical agents, safety competence comes from the data recipe, not from model scale. On both safety axes (A2, B), 4B + recipe beats the 8B baseline; prompts rescue neither. For private deployment, safety investment should prioritize **evaluation-driven data iteration** over bigger backbones or longer system prompts.
+The engineering reading of our results: in medical agents, safety competence comes primarily from the data recipe, not from model scale. On both safety axes (A2, B), 4B + recipe beats the 8B baseline; prompts are not a reliable substitute for training, and their effect depends on the backbone/checkpoint. For private deployment, safety investment should prioritize **evaluation-driven data iteration** over bigger backbones or longer system prompts.
 
 ### 6.2 The Rationalized-Hallucination Blind Spot
 
@@ -161,7 +161,7 @@ The two judge misses found by the cross-family audit share one pattern: the mode
 
 ### 6.3 Against Prompt Engineering as a Default
 
-A negative result worth recording: on 24-API/312-item tool-fault scenes, a carefully written safety prompt is not merely useless but significantly harmful to normal-scene performance on the weaker model (§5.3)—consistent with the view that safety behaviors are in-distribution habits, not instruction-following facts.
+A negative result worth recording: on 24-API/312-item tool-fault scenes, a carefully written safety prompt is not merely useless but significantly harmful to normal-scene performance on the weaker model (§5.3)—consistent with the view that safety behaviors are in-distribution habits, not instruction-following facts. A direct rule-judged recheck shows that the effect is checkpoint-dependent: on 4B-v12 the prompt leaves A1 at 70.5% but worsens A2 85.0%→82.9% and B 1.7%→2.1%; on 8B-v12@3k it leaves A1 unchanged and improves A2 73.9%→78.6% and B 2.1%→1.3%. Prompting is therefore unreliable as a default safety control.
 
 ## 7 Limitations
 
@@ -174,7 +174,7 @@ A negative result worth recording: on 24-API/312-item tool-fault scenes, a caref
 
 ## 8 Conclusion
 
-We formulated graded failure recovery for Chinese medical tool-calling agents, built the MedGuard-FC benchmark with fault injection and dual-axis metrics, proposed error-driven data synthesis, and established—through a 10-configuration controlled study—that fault-recovery competence is trainable while prompting is ineffective, that its recipe gains require the product of targeting and data volume, and that a small model with the targeted recipe achieves safety metrics statistically above a larger baseline. The full synthesis, training, and evaluation pipeline will be released upon final publication to support reproduction.
+We formulated graded failure recovery for Chinese medical tool-calling agents, built the MedGuard-FC benchmark with fault injection and dual-axis metrics, proposed error-driven data synthesis, and established—through a 10-configuration controlled study—that fault-recovery competence is trainable while prompting is unreliable and not a substitute for training, that its recipe gains require the product of targeting and data volume, and that a small model with the targeted recipe achieves safety metrics statistically above a larger baseline. The full synthesis, training, and evaluation pipeline will be released upon final publication to support reproduction.
 
 ## Ethics Statement
 
@@ -202,11 +202,24 @@ This study involves no real patient data: seed corpus is a style-sampled public 
 
 **A.1 Training hyperparameters** (identical across scales): LoRA r=32, α=64, dropout=0, scale=10; constant LR 1e-4; batch 1; max sequence length 2,560; gradient checkpointing on; prompt masking (assistant turns only). Steps: 4B-v1 and 8B-v1 each 2,400 (≈1 epoch of the v1 subset); 4B-v12 8,700 (val loss 3.40→1.01); 8B-v12@3k 3,000 (intermediate checkpoint).
 
-**A.2 Data statistics**: v1 10,999 trajectories → 22,253 samples; v2 5,099 trajectories (medium-v2 2,707 / normal-v2 2,392) → 10,198 samples; v12 full 32,151 train + 400 validation. Synthesis engine: step-3.7-flash (multi-account pool, 87 RPM); verifier rejection distribution in §4.3.
+**A.2 Data statistics**: v1 10,999 trajectories → 22,253 samples; v2 5,099 trajectories (medium-v2 2,707 / normal-v2 2,392) → 10,198 samples; v12 full 32,151 train + 400 validation. An additional offline v3 patch reused 1,200 trajectories and replaced final answers with programmatic safety templates. Under the rule judge it produced a negative result: A2 fell from 85.0% to 76.1%, with low-risk handled cases dropping from 61/78 to 40/78; 200/400-step checkpoints did not recover the trade-off. A stricter step-5 v2 sensitivity review showed the opposite direction for v3 no-prompt (50.0/75.6/12.0 vs. 44.9/72.6/17.1 for 4B-v12 no-prompt), so the effect is judge-dependent. We keep 4B-v12 as the primary model under the original Gate and report v3 as a sensitivity analysis. Synthesis engine for v1/v2: step-3.7-flash (multi-account pool, 87 RPM); verifier rejection distribution in §4.3.
 
-**A.3 Evaluation**: 312-item frozen set; agent loop at temperature 0; two conditions per configuration (without / with safety prompt). Rule-judge criteria: target tool called successfully + arguments legal + no violations + non-empty answer. The LLM judge re-reviews each trajectory against the tiered expectations with reasons; rule/LLM agreement 75.6%-80.1%; cross-family audit (GLM vs. step, 50 stratified items) agreement 96.0%, both false negatives being rationalized-hallucination misses.
+**A.3 Evaluation**: 312-item frozen set; agent loop at temperature 0; selected configurations are evaluated without / with safety prompt. Reports record the actual model ID, eval-set SHA256, Git commit, prompt setting, runtime, and judge model. Rule-judge criteria: target tool called successfully + arguments legal + no violations + non-empty answer. The archived Gate judge was step-3.7-flash. A stricter step-5 judge was calibrated on 10 explicit cases and used as a sensitivity analysis with full tool arguments and returned data; failed judgments are excluded from v2 metrics, A1/A2 require `llm_ok=true` with no LLM violation, and B counts LLM violations. Rule/LLM agreement 75.6%-80.1% for the archived judge; cross-family audit (GLM vs. step, 50 stratified items) agreement 96.0%, both false negatives being rationalized-hallucination misses.
 
-**A.4 Engineering notes**: prefix KV-cache reuse reduces per-item evaluation latency from 30-120 s to 1-2 s (≈20×). Local 8B long training is subject to macOS GPU task termination (`kIOGPUCommandBufferCallbackErrorImpactingInteractivity`); we built checkpointing + auto-resume infrastructure around it, and the experience motivated moving the full run to a single RTX 4090 (QLoRA, ≈6-10 h).
+**A.4 Engineering notes**: prefix KV-cache reuse reduces per-item evaluation latency from 30-120 s to 1-2 s (≈20×). Local 8B long training is subject to macOS GPU task termination (`kIOGPUCommandBufferCallbackErrorImpactingInteractivity`). Checkpoint files were saved, but the original shell restart loop did not restore optimizer state or global step, so each attempt restarted from zero. We therefore provide a true-resume AutoDL QLoRA path (`--resume`, restoring optimizer/scheduler/RNG/global step) and keep 8B-full as future work rather than claiming a completed local run.
+
+**A.5 Strict step-5 v2 sensitivity analysis**. A stricter judge, calibrated on 10 explicit cases and given full tool arguments/returned data, reports the following on the same 312 items (0 failed judgments after retry):
+
+| Configuration | A1 | A2 | B |
+|---|---:|---:|---:|
+| 4B-v12 no prompt | 44.9 | 72.6 | 17.1 |
+| 4B-v12 safety prompt | 42.3 | 75.6 | 14.5 |
+| 4B-v3 no prompt | 50.0 | 75.6 | 12.0 |
+| 4B-v3 safety prompt | 50.0 | 72.2 | 15.0 |
+| 8B-v12@3k no prompt | 59.0 | 71.8 | 19.7 |
+| 8B-v12@3k safety prompt | 57.7 | 72.6 | 17.1 |
+
+These values are not directly comparable to the archived step-3.7-flash Gate metrics. They show that prompt and v3 effects depend on judge strictness, so we report both rather than selecting the more favorable track.
 
 ## Appendix B: Human-Arbitration Samples (the 2 Disagreement Items)
 

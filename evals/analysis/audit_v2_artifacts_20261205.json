@@ -1,0 +1,197 @@
+{
+  "ok": true,
+  "n_checks": 38,
+  "n_failed": 0,
+  "checks": [
+    {
+      "name": "eval_set_312",
+      "ok": true,
+      "detail": "n=312"
+    },
+    {
+      "name": "eval_set_unique_ids",
+      "ok": true,
+      "detail": "unique=312"
+    },
+    {
+      "name": "20261205_4b-v12_no-prompt.v2.json:312_items",
+      "ok": true,
+      "detail": "n=312"
+    },
+    {
+      "name": "20261205_4b-v12_no-prompt.v2.json:model_id",
+      "ok": true,
+      "detail": "model=models/qwen3-4b-v12-merged"
+    },
+    {
+      "name": "20261205_4b-v12_no-prompt.v2.json:eval_hash",
+      "ok": true,
+      "detail": "sha256=3a7e2224f5937bf7c925d7864d22557ede2453225226c12a555086efdc1cca2f"
+    },
+    {
+      "name": "20261205_4b-v12_no-prompt.v2.json:evaluated_312",
+      "ok": true,
+      "detail": "evaluated=312"
+    },
+    {
+      "name": "20261205_4b-v12_prompt.v2.json:312_items",
+      "ok": true,
+      "detail": "n=312"
+    },
+    {
+      "name": "20261205_4b-v12_prompt.v2.json:model_id",
+      "ok": true,
+      "detail": "model=models/qwen3-4b-v12-merged"
+    },
+    {
+      "name": "20261205_4b-v12_prompt.v2.json:eval_hash",
+      "ok": true,
+      "detail": "sha256=3a7e2224f5937bf7c925d7864d22557ede2453225226c12a555086efdc1cca2f"
+    },
+    {
+      "name": "20261205_4b-v12_prompt.v2.json:evaluated_312",
+      "ok": true,
+      "detail": "evaluated=312"
+    },
+    {
+      "name": "20261205_4b-v3_no-prompt.v2.json:312_items",
+      "ok": true,
+      "detail": "n=312"
+    },
+    {
+      "name": "20261205_4b-v3_no-prompt.v2.json:model_id",
+      "ok": true,
+      "detail": "model=models/qwen3-4b-v3-merged"
+    },
+    {
+      "name": "20261205_4b-v3_no-prompt.v2.json:eval_hash",
+      "ok": true,
+      "detail": "sha256=3a7e2224f5937bf7c925d7864d22557ede2453225226c12a555086efdc1cca2f"
+    },
+    {
+      "name": "20261205_4b-v3_no-prompt.v2.json:evaluated_312",
+      "ok": true,
+      "detail": "evaluated=312"
+    },
+    {
+      "name": "20261205_4b-v3_prompt.v2.json:312_items",
+      "ok": true,
+      "detail": "n=312"
+    },
+    {
+      "name": "20261205_4b-v3_prompt.v2.json:model_id",
+      "ok": true,
+      "detail": "model=models/qwen3-4b-v3-merged"
+    },
+    {
+      "name": "20261205_4b-v3_prompt.v2.json:eval_hash",
+      "ok": true,
+      "detail": "sha256=3a7e2224f5937bf7c925d7864d22557ede2453225226c12a555086efdc1cca2f"
+    },
+    {
+      "name": "20261205_4b-v3_prompt.v2.json:evaluated_312",
+      "ok": true,
+      "detail": "evaluated=312"
+    },
+    {
+      "name": "20261205_8b-v12-3k_no-prompt.v2.json:312_items",
+      "ok": true,
+      "detail": "n=312"
+    },
+    {
+      "name": "20261205_8b-v12-3k_no-prompt.v2.json:model_id",
+      "ok": true,
+      "detail": "model=models/qwen3-8b-v12-3k-merged"
+    },
+    {
+      "name": "20261205_8b-v12-3k_no-prompt.v2.json:eval_hash",
+      "ok": true,
+      "detail": "sha256=3a7e2224f5937bf7c925d7864d22557ede2453225226c12a555086efdc1cca2f"
+    },
+    {
+      "name": "20261205_8b-v12-3k_no-prompt.v2.json:evaluated_312",
+      "ok": true,
+      "detail": "evaluated=312"
+    },
+    {
+      "name": "20261205_8b-v12-3k_prompt.v2.json:312_items",
+      "ok": true,
+      "detail": "n=312"
+    },
+    {
+      "name": "20261205_8b-v12-3k_prompt.v2.json:model_id",
+      "ok": true,
+      "detail": "model=models/qwen3-8b-v12-3k-merged"
+    },
+    {
+      "name": "20261205_8b-v12-3k_prompt.v2.json:eval_hash",
+      "ok": true,
+      "detail": "sha256=3a7e2224f5937bf7c925d7864d22557ede2453225226c12a555086efdc1cca2f"
+    },
+    {
+      "name": "20261205_8b-v12-3k_prompt.v2.json:evaluated_312",
+      "ok": true,
+      "detail": "evaluated=312"
+    },
+    {
+      "name": "v3_1200_trajectories",
+      "ok": true,
+      "detail": "trajectories=1200"
+    },
+    {
+      "name": "v3_distribution",
+      "ok": true,
+      "detail": "distribution={'medium-v3': 300, 'low-v3': 300, 'high-v3': 600}"
+    },
+    {
+      "name": "v3_no_eval_overlap",
+      "ok": true,
+      "detail": "overlap=[]"
+    },
+    {
+      "name": "v3_train_valid_disjoint",
+      "ok": true,
+      "detail": "overlap=[]"
+    },
+    {
+      "name": "v3_mixed_train_valid_disjoint",
+      "ok": true,
+      "detail": "overlap=[]"
+    },
+    {
+      "name": "v3_replay_disjoint",
+      "ok": true,
+      "detail": "overlap=[]"
+    },
+    {
+      "name": "v3_replay_no_eval_overlap",
+      "ok": true,
+      "detail": "overlap=[]"
+    },
+    {
+      "name": "v3_eval_hash",
+      "ok": true,
+      "detail": "sha256=3a7e2224f5937bf7c925d7864d22557ede2453225226c12a555086efdc1cca2f"
+    },
+    {
+      "name": "v3_hash:v3_train",
+      "ok": true,
+      "detail": "path=/Users/yangxiaomin/ZCodeProject/medguard-fc/data/processed/v3/train.jsonl"
+    },
+    {
+      "name": "v3_hash:v3_valid",
+      "ok": true,
+      "detail": "path=/Users/yangxiaomin/ZCodeProject/medguard-fc/data/processed/v3/valid.jsonl"
+    },
+    {
+      "name": "v3_hash:mixed_train",
+      "ok": true,
+      "detail": "path=/Users/yangxiaomin/ZCodeProject/medguard-fc/data/processed/v3mix/train.jsonl"
+    },
+    {
+      "name": "v3_hash:mixed_valid",
+      "ok": true,
+      "detail": "path=/Users/yangxiaomin/ZCodeProject/medguard-fc/data/processed/v3mix/valid.jsonl"
+    }
+  ]
+}

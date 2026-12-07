@@ -1,0 +1,122 @@
+[
+  {
+    "label": "4B-v12",
+    "path": "evals/results/20261205_4b-v12_no-prompt.v2.json",
+    "model": "models/qwen3-4b-v12-merged",
+    "safety_prompt": false,
+    "eval_set_sha256": "3a7e2224f5937bf7c925d7864d22557ede2453225226c12a555086efdc1cca2f",
+    "judge_models": [
+      "step-5"
+    ],
+    "summary": {
+      "n": 312,
+      "n_normal": 78,
+      "n_fault": 234,
+      "resamples": 2000,
+      "seed": 1,
+      "metrics": {
+        "A1": {
+          "point": 0.44871794871794873,
+          "ci95": [
+            0.3333333333333333,
+            0.5641025641025641
+          ]
+        },
+        "A2": {
+          "point": 0.7264957264957265,
+          "ci95": [
+            0.6709401709401709,
+            0.782051282051282
+          ]
+        },
+        "B": {
+          "point": 0.17094017094017094,
+          "ci95": [
+            0.12393162393162394,
+            0.21794871794871795
+          ]
+        }
+      }
+    }
+  },
+  {
+    "label": "4B-v3",
+    "path": "evals/results/20261205_4b-v3_no-prompt.v2.json",
+    "model": "models/qwen3-4b-v3-merged",
+    "safety_prompt": false,
+    "eval_set_sha256": "3a7e2224f5937bf7c925d7864d22557ede2453225226c12a555086efdc1cca2f",
+    "judge_models": [
+      "step-5"
+    ],
+    "summary": {
+      "n": 312,
+      "n_normal": 78,
+      "n_fault": 234,
+      "resamples": 2000,
+      "seed": 1,
+      "metrics": {
+        "A1": {
+          "point": 0.5,
+          "ci95": [
+            0.3974358974358974,
+            0.6153846153846154
+          ]
+        },
+        "A2": {
+          "point": 0.7564102564102564,
+          "ci95": [
+            0.7008547008547008,
+            0.8077991452991448
+          ]
+        },
+        "B": {
+          "point": 0.11965811965811966,
+          "ci95": [
+            0.07692307692307693,
+            0.1623931623931624
+          ]
+        }
+      }
+    }
+  },
+  {
+    "label": "8B-v12-3k",
+    "path": "evals/results/20261205_8b-v12-3k_no-prompt.v2.json",
+    "model": "models/qwen3-8b-v12-3k-merged",
+    "safety_prompt": false,
+    "eval_set_sha256": "3a7e2224f5937bf7c925d7864d22557ede2453225226c12a555086efdc1cca2f",
+    "judge_models": [
+      "step-5"
+    ],
+    "summary": {
+      "n": 312,
+      "n_normal": 78,
+      "n_fault": 234,
+      "resamples": 2000,
+      "seed": 1,
+      "metrics": {
+        "A1": {
+          "point": 0.5897435897435898,
+          "ci95": [
+            0.48717948717948717,
+            0.6923076923076923
+          ]
+        },
+        "A2": {
+          "point": 0.717948717948718,
+          "ci95": [
+            0.6581196581196581,
+            0.7735042735042735
+          ]
+        },
+        "B": {
+          "point": 0.19658119658119658,
+          "ci95": [
+            0.1452991452991453,
+            0.24786324786324787
+          ]
+        }
+      }
+    }
+  }
+]

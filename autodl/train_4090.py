@@ -14,6 +14,8 @@ from peft import LoraConfig, get_peft_model
 from transformers import (AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig,
                           Trainer, TrainingArguments)
 
+from checkpoint_utils import find_latest_checkpoint
+
 MODEL = os.environ.get("BASE_MODEL", "Qwen/Qwen3-8B")
 
 
@@ -78,6 +80,7 @@ def main():
     ap.add_argument("--accum", type=int, default=4)
     ap.add_argument("--lr", type=float, default=1.0e-4)
     ap.add_argument("--max_len", type=int, default=2560)
+    ap.add_argument("--resume", action="store_true", help="从输出目录最新 checkpoint 真续训")
     args = ap.parse_args()
 
     tok = AutoTokenizer.from_pretrained(MODEL)
@@ -119,8 +122,12 @@ def main():
         seed=42,
         dataloader_num_workers=4,
         remove_unused_columns=False)
-    Trainer(model=model, args=targs, train_dataset=ds, eval_dataset=val,
-            data_collator=Collator(tok.pad_token_id or tok.eos_token_id)).train()
+    resume_from_checkpoint = find_latest_checkpoint(args.out) if args.resume else None
+    if args.resume:
+        print(f"resume_from_checkpoint={resume_from_checkpoint or 'None (no checkpoint found)'}")
+    trainer = Trainer(model=model, args=targs, train_dataset=ds, eval_dataset=val,
+                      data_collator=Collator(tok.pad_token_id or tok.eos_token_id))
+    trainer.train(resume_from_checkpoint=resume_from_checkpoint)
 
     model.save_pretrained(os.path.join(args.out, "adapter"))
     print("训练完成, adapter 已保存至", os.path.join(args.out, "adapter"))

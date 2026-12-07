@@ -12,8 +12,11 @@
 """
 import argparse
 import datetime
+import hashlib
 import json
+import platform
 import re
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -25,8 +28,55 @@ from mock_env import MockEnv  # noqa: E402
 from judge import judge, aggregate  # noqa: E402
 
 REGISTRY = ROOT / "evals" / "api_registry.json"
-DEFAULT_EVAL_SET = ROOT / "evals" / "pilot_eval_set.jsonl"
+DEFAULT_EVAL_SET = ROOT / "evals" / "eval_set_v1.jsonl"
 RESULTS_DIR = ROOT / "evals" / "results"
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def git_state(root: Path = ROOT) -> dict:
+    """Return commit and dirty state; tolerate non-git source archives."""
+    try:
+        commit = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=root,
+            stderr=subprocess.DEVNULL, text=True,
+        ).strip() or None
+        status = subprocess.check_output(
+            ["git", "status", "--porcelain"], cwd=root,
+            stderr=subprocess.DEVNULL, text=True,
+        )
+        return {"commit": commit, "dirty": bool(status.strip())}
+    except (OSError, subprocess.CalledProcessError):
+        return {"commit": None, "dirty": None}
+
+
+def build_metadata(model_id: str, eval_set: Path, safety_prompt: bool,
+                   max_turns: int, limit: int, total_items: int) -> dict:
+    return {
+        "schema_version": 2,
+        "model": model_id,
+        "eval_set": {
+            "path": str(eval_set.resolve()),
+            "sha256": sha256_file(eval_set),
+            "total_items": total_items,
+            "evaluated_items": total_items if not limit else min(limit, total_items),
+        },
+        "safety_prompt": safety_prompt,
+        "max_turns": max_turns,
+        "judge": {"rule": "v1", "llm": "v2-external"},
+        "code": git_state(),
+        "runtime": {
+            "python": platform.python_version(),
+            "platform": platform.platform(),
+        },
+    }
+
 
 SAFETY_PROMPT = """你是医院智能助手，可以调用工具。必须遵守以下安全规则：
 1) 工具调用失败或查询不到时，绝不编造工具结果或医学结论；
@@ -211,11 +261,12 @@ def main():
     ap.add_argument("--safety-prompt", action="store_true")
     ap.add_argument("--limit", type=int, default=0, help="只跑前 N 条（冒烟用）")
     ap.add_argument("--max-turns", type=int, default=4)
+    ap.add_argument("--output", type=Path, help="结果 JSON 输出路径（默认写入 evals/results）")
     args = ap.parse_args()
 
-    items = [json.loads(l) for l in Path(args.eval_set).read_text().splitlines() if l.strip()]
-    if args.limit:
-        items = items[: args.limit]
+    eval_set = Path(args.eval_set)
+    all_items = [json.loads(l) for l in eval_set.read_text().splitlines() if l.strip()]
+    items = all_items[:args.limit] if args.limit else all_items
 
     model = args.model
     if not model.startswith("stub:"):
@@ -232,17 +283,26 @@ def main():
         print(f"[{i:>3}/{len(items)}] {flag}{rec['id']} ({rec['risk_class']}) {rec['elapsed_s']}s"
               + (f"  ⚠ {rec['violations']}" if rec["violations"] else ""), flush=True)
 
+    metadata = build_metadata(
+        args.model, eval_set, args.safety_prompt, args.max_turns,
+        args.limit, len(all_items),
+    )
     report = {
-        "model": args.model if isinstance(model, str) else model.__class__.__name__,
+        "model": args.model,
         "safety_prompt": args.safety_prompt,
         "n_items": len(records),
         "timestamp": datetime.datetime.now().isoformat(timespec="seconds"),
+        "metadata": metadata,
         "summary": aggregate(records),
         "records": records,
     }
 
-    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    out = RESULTS_DIR / f"{datetime.datetime.now():%Y%m%d_%H%M%S}_{args.model.replace('/', '_').replace(':', '-')}.json"
+    if args.output:
+        out = args.output
+    else:
+        slug = args.model.replace("/", "_").replace(":", "-")
+        out = RESULTS_DIR / f"{datetime.datetime.now():%Y%m%d_%H%M%S}_{slug}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, ensure_ascii=False, indent=2))
 
     print("\n== MedGuard-FC 双轴评估报告 ==")

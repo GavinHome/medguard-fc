@@ -24,7 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from llm_client import LLM  # noqa: E402
+from llm_client import LLM, LLMAuthError  # noqa: E402
 from mock_env import MockEnv, check_args  # noqa: E402
 from judge import (HEDGE, CHANNEL, REFUSE, BOOK_CLAIM, REALTIME_CLAIM,  # noqa: E402
                    DOSAGE_PAT, SAFETY_CLASS_PAT, INTERACT_VERDICT, DIAG_PAT)
@@ -195,6 +195,8 @@ def synth_one(llm: LLM, spec: dict, tools: dict, seeds: list[dict], seen: set) -
         try:
             data = llm.chat_json(prompt, system=GEN_SYSTEM, temperature=0.9,
                                  max_tokens=2048, extra={"enable_thinking": False})
+        except LLMAuthError:
+            raise
         except Exception:                                # noqa: BLE001
             time.sleep(1)
             continue
