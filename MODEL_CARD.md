@@ -39,4 +39,7 @@ This model is **not for clinical diagnosis, prescribing, dosing, triage, or real
 ## Artifacts
 
 - Adapter and merged weights are currently local-only and gitignored.
-- MIT licensed. Public release links and checksums are pending.
+- MIT licensed.
+- Release: https://github.com/GavinHome/medguard-fc/releases/tag/v0.1.0
+- Paper reader: https://gavinhome.github.io/medguard-fc/
+- HuggingFace upload is intentionally skipped for this release.

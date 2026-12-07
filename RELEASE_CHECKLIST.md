@@ -23,8 +23,8 @@
 ## User decisions
 
 - [x] LICENSE selected: MIT
-- [ ] Permission to enable GitHub Pages
-- [ ] Permission to create a public GitHub Release
+- [x] Permission to enable GitHub Pages
+- [x] Permission to create a public GitHub Release
 - [x] HuggingFace upload skipped for this release
 
 ## Release packaging

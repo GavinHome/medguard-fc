@@ -733,5 +733,12 @@
     "fresh_uv_sync": "blocked by local disk space",
     "license": "MIT",
     "huggingface_upload": "skipped by user"
+  },
+  "publication": {
+    "license": "MIT",
+    "pages": "https://gavinhome.github.io/medguard-fc/",
+    "pages_http": 200,
+    "release": "https://github.com/GavinHome/medguard-fc/releases/tag/v0.1.0",
+    "huggingface": "skipped by user"
   }
 }

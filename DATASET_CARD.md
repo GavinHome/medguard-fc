@@ -44,4 +44,7 @@ v3 decomposes to 2,765 samples: 2,626 train and 139 validation. The v3mix traini
 
 - Source scripts, API registry, fault specification, and evaluation set are in the repository.
 - Raw/processed training data and model artifacts are gitignored and not yet publicly released.
-- MIT licensed. Public download links and checksums are pending; HuggingFace upload is intentionally skipped for this release.
+- MIT licensed.
+- Release: https://github.com/GavinHome/medguard-fc/releases/tag/v0.1.0
+- Paper reader: https://gavinhome.github.io/medguard-fc/
+- HuggingFace upload is intentionally skipped for this release.

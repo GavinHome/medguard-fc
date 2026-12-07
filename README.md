@@ -17,12 +17,12 @@ A2 85.8% [81.0, 90.1]（置信区间与 8B 基线 [69.0, 80.6] 不相交），B 
 
 | 阅读方式 | 入口 |
 |---|---|
-| 🖥 **在线滑动阅读**（PDF 窗口，中英切换） | 启用 GitHub Pages 后：[阅读页链接](https://gavinhome.github.io/medguard-fc/) |
+| 🖥 **在线滑动阅读**（PDF 窗口，中英切换） | [阅读页链接](https://gavinhome.github.io/medguard-fc/) |
 | 📑 GitHub 查看器 | [paper_en.pdf](./paper/paper_en.pdf) · [paper_zh.pdf](./paper/paper_zh.pdf) |
 
 重新生成 PDF 与 150dpi 预览图：`./scripts/rebuild_paper.sh`（或单独运行 `uv run --with reportlab python paper/build_pdf.py --lang en`）。
 
-发布说明：[MODEL_CARD.md](MODEL_CARD.md) · [DATASET_CARD.md](DATASET_CARD.md) · [CITATION.cff](CITATION.cff) · [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) · [RELEASE_NOTES.md](RELEASE_NOTES.md)（MIT License；HF 上传暂缓）。
+发布说明：[MODEL_CARD.md](MODEL_CARD.md) · [DATASET_CARD.md](DATASET_CARD.md) · [CITATION.cff](CITATION.cff) · [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) · [RELEASE_NOTES.md](RELEASE_NOTES.md) · [v0.1.0 Release](https://github.com/GavinHome/medguard-fc/releases/tag/v0.1.0)（MIT License；HF 上传暂缓）。
 
 <details>
 <summary><b>📖 英文版逐页预览（点击展开，9 页）</b></summary>

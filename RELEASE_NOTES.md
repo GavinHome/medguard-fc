@@ -2,6 +2,8 @@
 
 首个正式研究发布版本：中文医疗工具调用场景的分级故障恢复与安全刹车评测/训练原型。
 
+在线论文阅读：https://gavinhome.github.io/medguard-fc/
+
 ## 包含
 
 - 24 个医疗 API schema 与 4 类故障注入规范
