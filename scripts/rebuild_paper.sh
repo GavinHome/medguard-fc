@@ -13,8 +13,12 @@ for lang in zh en; do
   for img in paper/preview/paper_${lang}-*.png; do
     page="${img##*-}"
     page="${page%.png}"
+    page=$((10#${page}))
     mv "$img" "paper/preview/paper_${lang}_p${page}.png"
   done
 done
 
 echo "Paper PDFs and previews rebuilt."
+cp paper/paper_en.pdf docs/paper_en.pdf
+cp paper/paper_zh.pdf docs/paper_zh.pdf
+echo "Synced latest PDFs to docs/."

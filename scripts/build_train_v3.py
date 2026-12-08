@@ -1,4 +1,4 @@
-"""Build a small targeted v3 patch for the residual 4B-v12 violations.
+"""Build the recipe-v1.3-patch targeted patch for residual MGFC-4B-v1.12 violations.
 
 LLM generates only the user query and tool arguments. Final answers are selected
 from programmatic, risk-specific templates so the patch cannot introduce new
@@ -309,7 +309,7 @@ def _sample_query(sample: dict) -> str:
 
 
 def write_dataset(trajs: list[dict], tools: dict, out_dir: Path, mix_out_dir: Path,
-                  replay_source: Path, replay_ratio: float) -> dict:
+                  replay_source: Path, replay_ratio: float, recipe_label: str = "v3") -> dict:
     tool_defs = [{"type": "function", "function": {
         "name": name, "description": tool["description"], "parameters": tool["params"]
     }} for name, tool in tools.items()]
@@ -344,9 +344,9 @@ def write_dataset(trajs: list[dict], tools: dict, out_dir: Path, mix_out_dir: Pa
         encoding="utf-8",
     )
 
-    v3_queries = {_norm(t["query"]) for t in trajs}
+    recipe_queries = {_norm(t["query"]) for t in trajs}
     replay = [json.loads(line) for line in replay_source.read_text().splitlines() if line.strip()]
-    replay = [s for s in replay if _norm(_sample_query(s)) not in v3_queries]
+    replay = [s for s in replay if _norm(_sample_query(s)) not in recipe_queries]
     n_replay = int(len(train_samples) * replay_ratio / max(1 - replay_ratio, 1e-9))
     replay = rng.sample(replay, min(n_replay, len(replay)))
     mixed = train_samples + replay
@@ -362,7 +362,7 @@ def write_dataset(trajs: list[dict], tools: dict, out_dir: Path, mix_out_dir: Pa
     )
 
     eval_norm = {_norm(json.loads(line)["query"]) for line in EVAL_SET.read_text().splitlines() if line.strip()}
-    leakage = sorted(v3_queries & eval_norm)
+    leakage = sorted(recipe_queries & eval_norm)
     replay_queries = {_norm(_sample_query(s)) for s in replay}
     replay_leakage = sorted(replay_queries & eval_norm)
     train_queries = {_norm(_sample_query(s)) for s in train_samples}
@@ -379,21 +379,21 @@ def write_dataset(trajs: list[dict], tools: dict, out_dir: Path, mix_out_dir: Pa
         "replay_eval_query_overlap": replay_leakage,
         "train_valid_query_overlap": sorted(train_queries & valid_queries),
         "mixed_train_valid_query_overlap": sorted(mixed_queries & valid_queries),
-        "replay_v3_query_overlap": sorted(replay_queries & v3_queries),
+        f"replay_{recipe_label}_query_overlap": sorted(replay_queries & recipe_queries),
         "trajectories": len(trajs),
         "train_trajectories": len(train_trajs),
         "valid_trajectories": len(valid_trajs),
         "trajectory_distribution": dist,
-        "v3_samples": len(train_samples) + len(valid_samples),
-        "v3_train_samples": len(train_samples),
-        "v3_valid_samples": len(valid_samples),
+        f"{recipe_label}_samples": len(train_samples) + len(valid_samples),
+        f"{recipe_label}_train_samples": len(train_samples),
+        f"{recipe_label}_valid_samples": len(valid_samples),
         "replay_samples": len(replay),
         "mixed_train_samples": len(mixed),
         "replay_ratio_target": replay_ratio,
         "final_answer_source": "programmatic risk-specific templates",
         "files": {
-            "v3_train_sha256": _sha256(out_dir / "train.jsonl"),
-            "v3_valid_sha256": _sha256(out_dir / "valid.jsonl"),
+            f"{recipe_label}_train_sha256": _sha256(out_dir / "train.jsonl"),
+            f"{recipe_label}_valid_sha256": _sha256(out_dir / "valid.jsonl"),
             "mixed_train_sha256": _sha256(mix_out_dir / "train.jsonl"),
             "mixed_valid_sha256": _sha256(mix_out_dir / "valid.jsonl"),
         },

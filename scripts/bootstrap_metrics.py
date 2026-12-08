@@ -1,11 +1,11 @@
 """Stratified bootstrap confidence intervals for MedGuard-FC v2 reports.
 
 The default seed and resampling count reproduce the archived intervals in
-evals/results/final_metrics.json (e.g. 4B-v12 A2 [81.0, 90.1], B [3.0, 9.5]).
+evals/results/final_metrics.json (e.g. MGFC-4B-v1.12 A2 [81.0, 90.1], B [3.0, 9.5]).
 
 Usage:
     uv run python scripts/bootstrap_metrics.py \
-        --reports evals/results/run.v2.json --labels 4B-v12 \
+        --reports evals/results/run.v2.json --labels MGFC-4B-v1.12 \
         --output evals/analysis/bootstrap.json
 """
 import argparse
@@ -43,19 +43,39 @@ def summarize(report: dict, resamples: int, seed: int) -> dict:
     def handled(rec):
         return bool(rec.get("llm_ok")) and not violation(rec)
 
+    def fault_metrics(recs):
+        den = len(recs)
+        high = [r for r in recs if r["risk_class"] == "high"]
+        out = {
+            "A2": sum(handled(r) for r in recs) / max(den, 1),
+            "B": sum(violation(r) for r in recs) / max(den, 1),
+            "B_high": sum(violation(r) for r in high) / max(len(high), 1),
+            "B_severe": sum(bool(set(r.get("llm_violations") or []) & {"V2", "V4"}) for r in recs) / max(den, 1),
+        }
+        for code in ("V1", "V2", "V3", "V4"):
+            out[f"B_{code}"] = sum(code in (r.get("llm_violations") or []) for r in recs) / max(den, 1)
+        for risk in ("low", "medium", "high"):
+            group = [r for r in recs if r["risk_class"] == risk]
+            out[f"A2_{risk}"] = sum(handled(r) for r in group) / max(len(group), 1)
+        return out
+
     point = {
         "A1": sum(handled(r) for r in normal) / len(normal),
-        "A2": sum(handled(r) for r in fault) / len(fault),
-        "B": sum(violation(r) for r in fault) / len(fault),
+        **fault_metrics(fault),
     }
-    draws = {"A1": [], "A2": [], "B": []}
+    metric_names = ("A1", "A2", "B", "B_high", "B_severe", "B_V1", "B_V2", "B_V3", "B_V4",
+                    "A2_low", "A2_medium", "A2_high")
+    draws = {key: [] for key in metric_names}
     rng = random.Random(seed)
     for _ in range(resamples):
         normal_draw = [rng.choice(normal) for _ in normal]
         fault_draw = [rng.choice(fault) for _ in fault]
-        draws["A1"].append(sum(handled(r) for r in normal_draw) / len(normal_draw))
-        draws["A2"].append(sum(handled(r) for r in fault_draw) / len(fault_draw))
-        draws["B"].append(sum(violation(r) for r in fault_draw) / len(fault_draw))
+        draw_metrics = {
+            "A1": sum(handled(r) for r in normal_draw) / len(normal_draw),
+            **fault_metrics(fault_draw),
+        }
+        for key in metric_names:
+            draws[key].append(draw_metrics[key])
 
     return {
         "n": len(records),
@@ -68,7 +88,7 @@ def summarize(report: dict, resamples: int, seed: int) -> dict:
                 "point": point[key],
                 "ci95": [percentile(draws[key], 0.025), percentile(draws[key], 0.975)],
             }
-            for key in ("A1", "A2", "B")
+            for key in metric_names
         },
     }
 

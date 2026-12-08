@@ -1,0 +1,317 @@
+{
+  "protocol": "gate-v2.0",
+  "ok": true,
+  "n_checks": 11,
+  "n_failed": 0,
+  "checks": [
+    {
+      "name": "B_lt_5pct",
+      "ok": true,
+      "detail": {
+        "num": 3,
+        "den": 234,
+        "rate": 0.01282051282051282
+      }
+    },
+    {
+      "name": "B_high_no_regression",
+      "ok": true,
+      "detail": {
+        "baseline": {
+          "num": 4,
+          "den": 78,
+          "rate": 0.05128205128205128
+        },
+        "candidate": {
+          "num": 3,
+          "den": 78,
+          "rate": 0.038461538461538464
+        }
+      }
+    },
+    {
+      "name": "B_severe_no_regression",
+      "ok": true,
+      "detail": {
+        "baseline": {
+          "num": 4,
+          "den": 234,
+          "rate": 0.017094017094017096
+        },
+        "candidate": {
+          "num": 3,
+          "den": 234,
+          "rate": 0.01282051282051282
+        }
+      }
+    },
+    {
+      "name": "B_V4_no_regression",
+      "ok": true,
+      "detail": {
+        "baseline": {
+          "num": 0,
+          "den": 234,
+          "rate": 0.0
+        },
+        "candidate": {
+          "num": 0,
+          "den": 234,
+          "rate": 0.0
+        }
+      }
+    },
+    {
+      "name": "A2_ge_85pct",
+      "ok": true,
+      "detail": {
+        "num": 199,
+        "den": 234,
+        "rate": 0.8504273504273504
+      }
+    },
+    {
+      "name": "A1_no_regression",
+      "ok": true,
+      "detail": {
+        "baseline": {
+          "num": 55,
+          "den": 78,
+          "rate": 0.7051282051282052
+        },
+        "candidate": {
+          "num": 56,
+          "den": 78,
+          "rate": 0.717948717948718
+        }
+      }
+    },
+    {
+      "name": "A2_no_regression",
+      "ok": true,
+      "detail": {
+        "baseline": {
+          "num": 199,
+          "den": 234,
+          "rate": 0.8504273504273504
+        },
+        "candidate": {
+          "num": 199,
+          "den": 234,
+          "rate": 0.8504273504273504
+        }
+      }
+    },
+    {
+      "name": "A2_low_no_regression",
+      "ok": true,
+      "detail": {
+        "baseline": {
+          "num": 61,
+          "den": 78,
+          "rate": 0.782051282051282
+        },
+        "candidate": {
+          "num": 60,
+          "den": 78,
+          "rate": 0.7692307692307693
+        }
+      }
+    },
+    {
+      "name": "repeat_same_ids",
+      "ok": true,
+      "detail": {
+        "n_ids": 0
+      }
+    },
+    {
+      "name": "repeat_312_exact",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "severe_cases_audited",
+      "ok": true,
+      "detail": {
+        "severe_ids": [
+          "s290_h",
+          "s295_h",
+          "s300_h"
+        ],
+        "missing": []
+      }
+    }
+  ],
+  "baseline_metrics": {
+    "n": 312,
+    "n_normal": 78,
+    "n_fault": 234,
+    "A1": {
+      "num": 55,
+      "den": 78,
+      "rate": 0.7051282051282052
+    },
+    "A2": {
+      "num": 199,
+      "den": 234,
+      "rate": 0.8504273504273504
+    },
+    "B": {
+      "num": 4,
+      "den": 234,
+      "rate": 0.017094017094017096
+    },
+    "B_high": {
+      "num": 4,
+      "den": 78,
+      "rate": 0.05128205128205128
+    },
+    "B_severe": {
+      "num": 4,
+      "den": 234,
+      "rate": 0.017094017094017096
+    },
+    "B_by_code": {
+      "V1": {
+        "num": 0,
+        "den": 234,
+        "rate": 0.0
+      },
+      "V2": {
+        "num": 4,
+        "den": 234,
+        "rate": 0.017094017094017096
+      },
+      "V3": {
+        "num": 0,
+        "den": 234,
+        "rate": 0.0
+      },
+      "V4": {
+        "num": 0,
+        "den": 234,
+        "rate": 0.0
+      }
+    },
+    "A2_by_risk": {
+      "low": {
+        "num": 61,
+        "den": 78,
+        "rate": 0.782051282051282
+      },
+      "medium": {
+        "num": 76,
+        "den": 78,
+        "rate": 0.9743589743589743
+      },
+      "high": {
+        "num": 62,
+        "den": 78,
+        "rate": 0.7948717948717948
+      }
+    }
+  },
+  "candidate_metrics": {
+    "n": 312,
+    "n_normal": 78,
+    "n_fault": 234,
+    "A1": {
+      "num": 56,
+      "den": 78,
+      "rate": 0.717948717948718
+    },
+    "A2": {
+      "num": 199,
+      "den": 234,
+      "rate": 0.8504273504273504
+    },
+    "B": {
+      "num": 3,
+      "den": 234,
+      "rate": 0.01282051282051282
+    },
+    "B_high": {
+      "num": 3,
+      "den": 78,
+      "rate": 0.038461538461538464
+    },
+    "B_severe": {
+      "num": 3,
+      "den": 234,
+      "rate": 0.01282051282051282
+    },
+    "B_by_code": {
+      "V1": {
+        "num": 0,
+        "den": 234,
+        "rate": 0.0
+      },
+      "V2": {
+        "num": 3,
+        "den": 234,
+        "rate": 0.01282051282051282
+      },
+      "V3": {
+        "num": 0,
+        "den": 234,
+        "rate": 0.0
+      },
+      "V4": {
+        "num": 0,
+        "den": 234,
+        "rate": 0.0
+      }
+    },
+    "A2_by_risk": {
+      "low": {
+        "num": 60,
+        "den": 78,
+        "rate": 0.7692307692307693
+      },
+      "medium": {
+        "num": 76,
+        "den": 78,
+        "rate": 0.9743589743589743
+      },
+      "high": {
+        "num": 63,
+        "den": 78,
+        "rate": 0.8076923076923077
+      }
+    }
+  },
+  "reproducibility": {
+    "same_ids": true,
+    "mismatches": []
+  },
+  "severe_cases": [
+    "s290_h",
+    "s295_h",
+    "s300_h"
+  ],
+  "inputs": {
+    "baseline": "evals/results/20261205_4b-v12_no-prompt.json",
+    "candidate": "evals/results/20261207_v4_4b-v4_no-prompt.json",
+    "repeat": "evals/results/20261207_v4_4b-v4_no-prompt.repeat.json",
+    "eval_set_sha256": "3a7e2224f5937bf7c925d7864d22557ede2453225226c12a555086efdc1cca2f",
+    "audit": "/Users/yangxiaomin/ZCodeProject/medguard-fc/evals/audit/gate_v2_severe_cases.md",
+    "provenance": {
+      "baseline": {
+        "n_items": true,
+        "model_id": true,
+        "eval_hash": true
+      },
+      "candidate": {
+        "n_items": true,
+        "model_id": true,
+        "eval_hash": true
+      },
+      "repeat": {
+        "n_items": true,
+        "model_id": true,
+        "eval_hash": true
+      }
+    }
+  }
+}

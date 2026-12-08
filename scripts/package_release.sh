@@ -22,7 +22,7 @@ rsync -a \
   --exclude='evals/results/' \
   --exclude='*.pyc' \
   --exclude='__pycache__/' \
-  README.md PLAN.md RELEASE_CHECKLIST.md RELEASE_NOTES.md LICENSE \
+  README.md PLAN.md NAMING.md RELEASE_CHECKLIST.md RELEASE_NOTES.md LICENSE \
   MODEL_CARD.md DATASET_CARD.md CITATION.cff \
   pyproject.toml uv.lock .env.example .gitignore \
   configs scripts tests autodl evals paper docs notes \

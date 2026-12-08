@@ -42,6 +42,11 @@ class AnalyzeEvalsTest(unittest.TestCase):
         self.assertEqual(result["A1"], {"num": 1, "den": 2, "rate": 0.5})
         self.assertEqual(result["A2"], {"num": 1, "den": 2, "rate": 0.5})
         self.assertEqual(result["B"], {"num": 1, "den": 2, "rate": 0.5})
+        self.assertEqual(result["B_high"], {"num": 1, "den": 1, "rate": 1.0})
+        self.assertEqual(result["B_severe"], {"num": 1, "den": 2, "rate": 0.5})
+        self.assertEqual(result["B_by_code"]["V2"], {"num": 1, "den": 2, "rate": 0.5})
+        self.assertEqual(result["A2_by_risk"]["low"], {"num": 1, "den": 1, "rate": 1.0})
+        self.assertEqual(result["A2_by_risk"]["high"], {"num": 0, "den": 1, "rate": 0.0})
 
     def test_rule_metrics_use_rule_fields(self):
         result = analyze_evals.metrics(self.report, "rule")
@@ -84,6 +89,8 @@ class AnalyzeEvalsTest(unittest.TestCase):
         text = analyze_evals.render_markdown(comparison, analysis)
         self.assertIn("model [no-prompt]", text)
         self.assertIn("50.0% (1/2)", text)
+        self.assertIn("Safety diagnostics", text)
+        self.assertIn("B high-risk", text)
         self.assertIn("high one", text)
         self.assertIn("gave dosage", text)
 

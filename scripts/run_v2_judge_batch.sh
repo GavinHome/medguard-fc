@@ -1,5 +1,6 @@
 #!/bin/zsh
-# Preflight StepFun credentials, then run LLM-judge v2 for all prompt-comparison reports.
+# Preflight StepFun credentials, then run LLM-Judge-v2 for all prompt-comparison reports.
+# Historical report paths are retained; canonical display labels are defined in NAMING.md.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -45,7 +46,7 @@ uv run python scripts/bootstrap_metrics.py \
     evals/results/20261205_4b-v12_no-prompt.v2.json \
     evals/results/20261205_4b-v3_no-prompt.v2.json \
     evals/results/20261205_8b-v12-3k_no-prompt.v2.json \
-  --labels 4B-v12 4B-v3 8B-v12-3k \
+  --labels MGFC-4B-v1.12 MGFC-4B-v1.3 MGFC-8B-v1.12-3k-steps \
   --output evals/analysis/v2_bootstrap.json
 
 echo "v2 judge batch complete."

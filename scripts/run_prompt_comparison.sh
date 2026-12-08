@@ -1,6 +1,7 @@
 #!/bin/zsh
-# Run the frozen 312-item evaluation for 4B-v12 and 8B-v12@3k,
-# with and without the safety prompt, then optionally apply LLM-judge v2.
+# Run the frozen 312-item evaluation for MGFC-4B-v1.12 and MGFC-8B-v1.12-3k-steps,
+# with and without the safety prompt, then optionally apply LLM-Judge-v2.
+# Legacy run tags and artifact paths are retained for provenance; see NAMING.md.
 # Set SKIP_LLM=1 when the judge API is unavailable; rule reports are still produced.
 set -euo pipefail
 

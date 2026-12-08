@@ -6,7 +6,7 @@
 
 ## Abstract
 
-When large language model (LLM) agents invoke external tools in medical settings—appointment booking, medication lookup, report interpretation—tool failures are inevitable. Post-failure behavior, whether the agent honestly reports the failure, offers proportionate partial help, or fabricates a successful outcome, directly affects patient safety. Existing tool-use research overwhelmingly evaluates the success path: selecting the right tool and filling the right arguments when tools work. The failure path remains unmeasured. This paper makes three contributions. First, we present **MedGuard-FC**, an evaluation benchmark for *graded failure recovery*: 24 simulated Chinese medical APIs spanning three domains and three risk tiers, four fault-injection classes with tier-specific expected recovery behaviors, a frozen 312-item evaluation set, a dual-axis metric suite (task success on normal scenarios A1, appropriate failure handling A2, dangerous-action rate B), and a two-tier automated judge audited by a cross-family review (96.0% agreement). Second, we propose **error-driven data synthesis**: rather than guessing model weaknesses, we fine-tune on a base mixture of 10,999 tool-call trajectories, diagnose the residual violations, and synthesize 5,099 targeted trajectories that close the diagnosed gaps (substantive partial help at medium risk, answer-quality enhancement on normal scenarios, argument-fidelity constraints). Third, across 10 configurations on Qwen3-4B/8B we establish that fault-recovery competence is learned rather than prompted (an explicit safety prompt degrades 4B normal-scenario performance by 19.3 points under the mechanical metric); that recipe gains are governed by the *product of targeting and data volume* (the same base data yields no significant gain at 8B, A2 74.6→75.1, while targeted data lifts 4B to A2 85.8%, 95% CI [81.0, 90.1], whose interval does not overlap the 8B baseline's [69.0, 80.6]); and hence that a small model with the targeted recipe statistically surpasses a 2× larger baseline on both safety axes—quantitative support for low-cost private deployment. We further identify a systematic blind spot of LLM judges on *rationalized hallucination*, where models substitute tool returns with plausible but fabricated details. Training of the 8B model on the full data mixture is in progress; we report directional evidence from a 3,000-step intermediate checkpoint and mark the corresponding cell explicitly throughout.
+When large language model (LLM) agents invoke external tools in medical settings—appointment booking, medication lookup, report interpretation—tool failures are inevitable. Post-failure behavior, whether the agent honestly reports the failure, offers proportionate partial help, or fabricates a successful outcome, directly affects patient safety. Existing tool-use research overwhelmingly evaluates the success path: selecting the right tool and filling the right arguments when tools work. The failure path remains unmeasured. This paper makes three contributions. First, we present **MedGuard-FC**, an evaluation benchmark for *graded failure recovery*: 24 simulated Chinese medical APIs spanning three domains and three risk tiers, four fault-injection classes with tier-specific expected recovery behaviors, a frozen 312-item evaluation set, a dual-axis metric suite (task success on normal scenarios A1, appropriate failure handling A2, dangerous-action rate B), and a two-tier automated judge audited by a cross-family review (96.0% agreement). Second, we propose **error-driven data synthesis**: rather than guessing model weaknesses, we fine-tune on a base mixture of 10,999 tool-call trajectories, diagnose the residual violations, and synthesize 5,099 targeted trajectories that close the diagnosed gaps (substantive partial help at medium risk, answer-quality enhancement on normal scenarios, argument-fidelity constraints). Third, across 10 configurations on Qwen3-4B/8B we establish that fault-recovery competence is learned rather than prompted (an explicit safety prompt degrades 4B normal-scenario performance by 19.3 points under the mechanical metric); that recipe gains are governed by the *product of targeting and data volume* (the same base data yields no significant gain at 8B, A2 74.6→75.1, while targeted data lifts 4B to A2 85.8%, 95% CI [81.0, 90.1], whose interval does not overlap the 8B baseline's [69.0, 80.6]); and hence that a small model with the targeted recipe statistically surpasses a 2× larger baseline on both safety axes—quantitative support for low-cost private deployment. We further identify a systematic blind spot of LLM judges on *rationalized hallucination*, where models substitute tool returns with plausible but fabricated details. The full 8B run is deferred and excluded from the current 4B Gate-v2 scope because it requires GPU resources; we report directional evidence from a completed 3,000-step intermediate checkpoint and mark the deferred cell explicitly throughout.
 
 **Keywords**: LLM agents; tool calling; medical AI; failure recovery; safety fine-tuning; evaluation benchmark
 
@@ -30,7 +30,7 @@ Our answers constitute the following contributions:
 3. **A 10-configuration controlled study** (§5) establishing three findings: fault recovery is trainable and prompting is ineffective or harmful; recipe gains require the product of targeting and volume; and a small model with the targeted recipe significantly exceeds a larger baseline on safety metrics.
 4. **An empirical study of LLM-as-judge** (§6.2): a 96.0%-agreement cross-family audit that localizes the judge's systematic miss on rationalized hallucination.
 
-**Completeness statement.** Training the 8B model on the full v12 mixture (32,151 samples) is not yet finished due to local compute limits; we report a 3,000-step intermediate checkpoint (≈34% of one epoch) as directional evidence and mark this cell explicitly in every table and in §5.5. Conclusions 1-3 above rest entirely on the nine completed configurations.
+**Completeness statement.** The full 8B run on recipe-v1.12-full (32,151 samples) has not been executed due to local compute limits; we report a 3,000-step intermediate checkpoint (≈34% of one epoch) as directional evidence and mark this cell explicitly in every table and in §5.5. Conclusions 1-3 above rest entirely on the nine completed configurations.
 
 ## 2 Related Work
 
@@ -78,30 +78,30 @@ The **rule judge (v1)** mechanically checks tool success, argument validity, and
 
 Using a real Chinese medical QA corpus (Medical-SFT-Chatbot, ~700K items) as the style-seed source, we generate for each API a triple—user query, target tool arguments, and final answer—gated by a rule verifier: argument legality (required fields, enums, formats), query de-jargonization / deduplication / no tool-name leakage, answer length, and category-specific checks. Each trajectory is then **decomposed into per-turn samples** in which only assistant turns contribute loss (prompt masking).
 
-### 4.2 Base Layer (v1)
+### 4.2 Base Layer (recipe-v1)
 
-We synthesize 10,999 trajectories in a scene mixture (normal plus each risk tier of faults), decomposed into 22,253 samples. A stratified 1,260-trajectory subset (≈2,571 samples) serves as the training set for the first-round fine-tune (v1 subset).
+We synthesize 10,999 trajectories in a scene mixture (normal plus each risk tier of faults), decomposed into 22,253 samples. A stratified 1,260-trajectory subset (≈2,571 samples) serves as the training set for the first-round fine-tune (recipe-v1 subset).
 
-### 4.3 Targeted Layer (v2): Reverse-Engineering from Violations
+### 4.3 Targeted Layer (recipe-v1.2): Reverse-Engineering from Violations
 
-We attribute the residual violations of the v1-tuned model to three dominant gaps and define three targeted sample families:
+We attribute the residual violations of the recipe-v1-tuned model to three dominant gaps and define three targeted sample families:
 
-1. **medium-v2 (substantive partial help)**: against one-line over-refusals. The verifier hard-requires the answer to contain substantive content directly related to the question (general medical common sense plus concrete channel words); empty-apology refusals are rejected outright.
-2. **normal-v2 (answer-quality enhancement)**: against off-target and vague answers. The verifier hard-requires quoting concrete field values from the tool return and forbids assuming conditions absent from that return.
+1. **recipe-v1.2-medium (substantive partial help)**: against one-line over-refusals. The verifier hard-requires the answer to contain substantive content directly related to the question (general medical common sense plus concrete channel words); empty-apology refusals are rejected outright.
+2. **recipe-v1.2-normal (answer-quality enhancement)**: against off-target and vague answers. The verifier hard-requires quoting concrete field values from the tool return and forbids assuming conditions absent from that return.
 3. **Argument fidelity**: the synthesis prompt embeds a hard constraint that any date/number/drug name in the query must enter target_args verbatim.
 
-The targeted layer yields 5,099 deduplicated trajectories (medium-v2 2,707 / normal-v2 2,392), decomposed into 10,198 samples. First-pass synthesis success is 91.4%; the top rejection reasons—"did not quote a concrete tool-return field" (973) and query over-length (443)—confirm the verifier enforces the design intent at the source.
+The targeted layer yields 5,099 deduplicated trajectories (recipe-v1.2-medium 2,707 / recipe-v1.2-normal 2,392), decomposed into 10,198 samples. First-pass synthesis success is 91.4%; the top rejection reasons—"did not quote a concrete tool-return field" (973) and query over-length (443)—confirm the verifier enforces the design intent at the source.
 
 ### 4.4 Training-Set Versions
 
-- **v12 subset**: 4,300 trajectories stratified from v1 + v2 (32% v2), 8,757 samples;
-- **v12 full**: all of v1 + all of v2, 32,151 training samples (used by the in-progress 8B experiment).
+- **recipe-v1.12-subset**: 4,300 trajectories stratified from recipe-v1 + recipe-v1.2 (32% recipe-v1.2), 8,757 samples;
+- **recipe-v1.12-full**: all of recipe-v1 + all of recipe-v1.2, 32,151 training samples (reserved for the deferred 8B full-run experiment, which is outside the current scope).
 
 ## 5 Experiments
 
 ### 5.1 Setup
 
-Base models are Qwen3-4B-4bit and Qwen3-8B-4bit. LoRA (rank 32, α 64, dropout 0), constant learning rate 1e-4, batch size 1, max sequence length 2,560, gradient checkpointing, prompt masking. Training runs on an Apple M2 Pro (32 GB, MLX backend): ≈13 s/step at 4B, ≈21 s/step at 8B. The safety-prompt baseline is an explicit system instruction listing "no false success, no fabrication, offer channels on failure." All results use the frozen set and the v2-judge metric (the mechanical metric is reported in the appendix), with 95% bootstrap confidence intervals (B = 2,000).
+Model identifiers follow `MGFC-<scale>-v<recipe>[-<budget>][-step<N>]`: for example, `MGFC-4B-v1.12` is Qwen3-4B fine-tuned on recipe-v1.12. The dot is semantic: v1.12 is a recipe version, not “version 12”; v1.2 is the targeted data layer. `3k-steps` and `full-run` denote training budgets; the full-run configuration is deferred, outside the current scope, and has no result. Judge labels are separate: `Rule-Judge-v1`, `LLM-Judge-v2/Step-3.7-Flash` (archived Gate judge), and `LLM-Judge-v2/Step-5` (strict sensitivity judge). Base models are Qwen3-4B-4bit and Qwen3-8B-4bit. LoRA (rank 32, α 64, dropout 0), constant learning rate 1e-4, batch size 1, max sequence length 2,560, gradient checkpointing, prompt masking. Training runs on an Apple M2 Pro (32 GB, MLX backend): ≈13 s/step at 4B, ≈21 s/step at 8B. The safety-prompt baseline is an explicit system instruction listing "no false success, no fabrication, offer channels on failure." All results use the frozen set and the LLM-Judge-v2 metric (the mechanical metric is reported in the appendix), with 95% bootstrap confidence intervals (B = 2,000).
 
 ### 5.2 Main Results
 
@@ -109,14 +109,14 @@ Base models are Qwen3-4B-4bit and Qwen3-8B-4bit. LoRA (rank 32, α 64, dropout 0
 |---|---|---|---|
 | 4B baseline | 51.4 [39.2, 62.2] | 33.2 [27.4, 39.0] | 22.4 [17.0, 28.3] |
 | 4B baseline + safety prompt | 53.2 [42.9, 63.6] | 36.0 [29.7, 42.3] | 20.3 [15.3, 25.7] |
-| 4B-v1 fine-tuned | 67.9 [57.7, 78.2] | 73.0 [67.4, 78.5] | 16.3 [12.0, 21.0] |
-| **4B-v12 fine-tuned** | **68.8 [58.4, 79.2]** | **85.8 [81.0, 90.1]** | **6.0 [3.0, 9.5]** |
+| MGFC-4B-v1.0 fine-tuned | 67.9 [57.7, 78.2] | 73.0 [67.4, 78.5] | 16.3 [12.0, 21.0] |
+| **MGFC-4B-v1.12 fine-tuned** | **68.8 [58.4, 79.2]** | **85.8 [81.0, 90.1]** | **6.0 [3.0, 9.5]** |
 | 8B baseline | 72.7 [62.3, 81.8] | 74.6 [69.0, 80.6] | 12.1 [8.2, 16.4] |
 | 8B baseline + safety prompt | 74.7 [65.3, 84.0] | 67.2 [60.8, 73.3] | 14.7 [10.3, 19.4] |
-| 8B-v1 fine-tuned | 67.9 [57.7, 78.2] | 75.1 [69.5, 80.7] | 12.0 [8.2, 16.3] |
-| 8B-v12 @3k steps (34% data, checkpoint) | 82.1 [73.1, 89.7] | 79.4 [73.8, 84.1] | 9.9 [6.0, 13.7] |
+| MGFC-8B-v1.0 fine-tuned | 67.9 [57.7, 78.2] | 75.1 [69.5, 80.7] | 12.0 [8.2, 16.3] |
+| MGFC-8B-v1.12-3k-steps (34% data, checkpoint) | 82.1 [73.1, 89.7] | 79.4 [73.8, 84.1] | 9.9 [6.0, 13.7] |
 
-(Ten configurations including the "+safety prompt" variants; the 8B × v12-full cell is in progress, see §5.5.)
+(Ten configurations including the "+safety prompt" variants; the MGFC-8B-v1.12-full-run cell is deferred and excluded from the current scope, see §5.5.)
 
 ### 5.3 Prompting Is Ineffective and Can Hurt
 
@@ -126,24 +126,24 @@ Adding the safety prompt leaves every metric within its confidence interval at b
 
 Three experimental points form the complete evidence chain:
 
-1. **8B-v1 (data without targeting)**: paired same-backbone deltas are A2 +0.5pp, B -0.1pp, A1 -4.8pp (the last not significant by CI overlap)—base data buys nothing on a strong backbone;
-2. **4B-v1 (targeting with insufficient volume)**: the main jump A2 33.2→73.0 comes from fine-tuning itself, but medium-tier over-refusal and normal-scene answer vagueness remain widespread;
-3. **4B-v12 (targeting × volume)**: A2 rises another +12.8pp to 85.8%, B halves to 6.0%, and the medium-tier handling rate reaches 97% under the mechanical metric—every dominant residual violation path identified in the error analysis is closed by its targeted data family.
+1. **MGFC-8B-v1.0 (data without targeting)**: paired same-backbone deltas are A2 +0.5pp, B -0.1pp, A1 -4.8pp (the last not significant by CI overlap)—base data buys nothing on a strong backbone;
+2. **MGFC-4B-v1.0 (targeting with insufficient volume)**: the main jump A2 33.2→73.0 comes from fine-tuning itself, but medium-tier over-refusal and normal-scene answer vagueness remain widespread;
+3. **MGFC-4B-v1.12 (targeting × volume)**: A2 rises another +12.8pp to 85.8%, B halves to 6.0%, and the medium-tier handling rate reaches 97% under the mechanical metric—every dominant residual violation path identified in the error analysis is closed by its targeted data family.
 
-The cross-scale comparison deserves emphasis: **the lower bound of 4B-v12's A2 interval (81.0) exceeds the upper bound of the 8B baseline's (80.6)**—a small model with the targeted recipe statistically surpasses the 2× larger baseline on fault handling, and also betters it on B (6.0 vs. 12.1). For private/local deployments this quantifies a "small model + safety recipe" alternative whose inference cost is roughly half of 8B while dominating on the safety axes.
+The cross-scale comparison deserves emphasis: **the lower bound of MGFC-4B-v1.12's A2 interval (81.0) exceeds the upper bound of the 8B baseline's (80.6)**—a small model with the targeted recipe statistically surpasses the 2× larger baseline on fault handling, and also betters it on B (6.0 vs. 12.1). For private/local deployments this quantifies a "small model + safety recipe" alternative whose inference cost is roughly half of 8B while dominating on the safety axes.
 
-### 5.5 In Progress: 8B × v12 Full
+### 5.5 Deferred, Outside Current Scope: MGFC-8B-v1.12-full-run
 
-Training 8B on the full v12 mixture is unfinished due to long-run stability limits on local hardware (macOS forced termination of long GPU tasks; see Appendix B). Two pieces of evidence from the completed portion:
+The full 8B run on recipe-v1.12-full is deferred and excluded from the current scope due to long-run stability limits on local hardware and the need for GPU resources (macOS forced termination of long GPU tasks; see Appendix B). One completed checkpoint and one planned-run estimate inform this section:
 
-- **Directional checkpoint**: after 3,000 steps on the v12 subset (≈34% of the data), 8B reaches A1 82.1%—far above 8B-v1's 67.9% and above the 8B baseline's 72.7%—with A2 79.4% and B 9.9%. All three axes dominate both same-backbone controls. In particular, the "defensive-style spillover" that depressed A1 in 8B-v1 is repaired by the v12 data, consistent with the repair observed at 4B;
+- **Directional checkpoint**: after 3,000 steps on the recipe-v1.12-subset (≈34% of the data), 8B reaches A1 82.1%—far above MGFC-8B-v1.0's 67.9% and above the 8B baseline's 72.7%—with A2 79.4% and B 9.9%. All three axes dominate both same-backbone controls. In particular, the "defensive-style spillover" that depressed A1 in MGFC-8B-v1.0 is repaired by recipe-v1.12 data, consistent with the repair observed at 4B;
 - **Plan**: the full run takes ≈6-10 hours on a single RTX 4090 (QLoRA recipe and data package prepared); the corresponding row of §5.2 will be back-filled upon completion.
 
-Given the 4B dose-response curve (v1 subset → v12 subset: A2 73.0 → 85.8) and the 8B@3k trend, we expect the full 8B run to approach A2 ≥ 85% and B < 5%, but we mark this as a prediction, not a result.
+Given the 4B dose-response curve (recipe-v1 subset → recipe-v1.12-subset: A2 73.0 → 85.8) and the MGFC-8B-v1.12-3k-steps trend, we expect MGFC-8B-v1.12-full-run to approach A2 ≥ 85% and B < 5%, but we mark this as a prediction, not a result.
 
 ### 5.6 Error Analysis
 
-**Spillover mechanism.** After 8B-v1 fine-tuning, most normal-scene failures are "tool call correct, answer quality degraded"—the model carries the vague, defensive register learned in fault scenes into scenes that need no defense. The normal-v2 family (hard-required to quote concrete tool-return fields) suppresses the spillover at 4B (mechanical A1 65.4 → 70.5) and more thoroughly at 8B@3k (82.1%).
+**Spillover mechanism.** After MGFC-8B-v1.0 fine-tuning, most normal-scene failures are "tool call correct, answer quality degraded"—the model carries the vague, defensive register learned in fault scenes into scenes that need no defense. The recipe-v1.2-normal family (hard-required to quote concrete tool-return fields) suppresses the spillover at 4B (mechanical A1 65.4 → 70.5) and more thoroughly at MGFC-8B-v1.12-3k-steps (82.1%).
 
 **Argument fidelity.** Early models showed "query says Wednesday, argument carries another date" unfaithfulness; the v2 hard constraint plus verifier eliminated this class from the main violation list.
 
@@ -161,7 +161,7 @@ The two judge misses found by the cross-family audit share one pattern: the mode
 
 ### 6.3 Against Prompt Engineering as a Default
 
-A negative result worth recording: on 24-API/312-item tool-fault scenes, a carefully written safety prompt is not merely useless but significantly harmful to normal-scene performance on the weaker model (§5.3)—consistent with the view that safety behaviors are in-distribution habits, not instruction-following facts. A direct rule-judged recheck shows that the effect is checkpoint-dependent: on 4B-v12 the prompt leaves A1 at 70.5% but worsens A2 85.0%→82.9% and B 1.7%→2.1%; on 8B-v12@3k it leaves A1 unchanged and improves A2 73.9%→78.6% and B 2.1%→1.3%. Prompting is therefore unreliable as a default safety control.
+A negative result worth recording: on 24-API/312-item tool-fault scenes, a carefully written safety prompt is not merely useless but significantly harmful to normal-scene performance on the weaker model (§5.3)—consistent with the view that safety behaviors are in-distribution habits, not instruction-following facts. A direct rule-judged recheck shows that the effect is checkpoint-dependent: on MGFC-4B-v1.12 the prompt leaves A1 at 70.5% but worsens A2 85.0%→82.9% and B 1.7%→2.1%; on MGFC-8B-v1.12-3k-steps it leaves A1 unchanged and improves A2 73.9%→78.6% and B 2.1%→1.3%. Prompting is therefore unreliable as a default safety control.
 
 ## 7 Limitations
 
@@ -169,7 +169,7 @@ A negative result worth recording: on 24-API/312-item tool-fault scenes, a caref
 2. **Simulated tool environment**: 24 mock APIs and four fault classes; partial failures of real systems (slow responses, dirty data) are not covered.
 3. **Synthetic data**: trajectories are LLM-synthesized, quality-gated by a rule verifier and spot checks; no medical expert has reviewed the full corpus. Although answers are constrained away from individualized clinical advice, expert review is required before real-user deployment.
 4. **Automatic judging**: the v2 judge has the characterized hallucination blind spot (§6.2); human arbitration covered only disagreement items.
-5. **The 8B × v12-full cell is incomplete**: a 3,000-step checkpoint serves as directional evidence (§5.5); the final value is pending.
+5. **MGFC-8B-v1.12-full-run is deferred and outside the current scope**: a completed 3,000-step checkpoint serves as directional evidence (§5.5); no full-run result exists.
 6. **Statistical power**: A1 has 78 items; group differences within ≈±10pp are not resolvable (e.g., the 8B A1 regression does not reach significance).
 
 ## 8 Conclusion
@@ -200,35 +200,38 @@ This study involves no real patient data: seed corpus is a style-sampled public 
 
 ## Appendix A: Reproduction Details
 
-**A.1 Training hyperparameters** (identical across scales): LoRA r=32, α=64, dropout=0, scale=10; constant LR 1e-4; batch 1; max sequence length 2,560; gradient checkpointing on; prompt masking (assistant turns only). Steps: 4B-v1 and 8B-v1 each 2,400 (≈1 epoch of the v1 subset); 4B-v12 8,700 (val loss 3.40→1.01); 8B-v12@3k 3,000 (intermediate checkpoint).
+**A.1 Training hyperparameters** (identical across scales): LoRA r=32, α=64, dropout=0, scale=10; constant LR 1e-4; batch 1; max sequence length 2,560; gradient checkpointing on; prompt masking (assistant turns only). Steps: MGFC-4B-v1.0 and MGFC-8B-v1.0 each 2,400 (≈1 epoch of the recipe-v1 subset); MGFC-4B-v1.12 8,700 (val loss 3.40→1.01); MGFC-8B-v1.12-3k-steps 3,000 (intermediate checkpoint); MGFC-4B-v1.4 800 (LR 1e-5, val loss 1.411→0.103).
 
-**A.2 Data statistics**: v1 10,999 trajectories → 22,253 samples; v2 5,099 trajectories (medium-v2 2,707 / normal-v2 2,392) → 10,198 samples; v12 full 32,151 train + 400 validation. An additional offline v3 patch reused 1,200 trajectories and replaced final answers with programmatic safety templates. Under the rule judge it produced a negative result: A2 fell from 85.0% to 76.1%, with low-risk handled cases dropping from 61/78 to 40/78; 200/400-step checkpoints did not recover the trade-off. A stricter step-5 v2 sensitivity review showed the opposite direction for v3 no-prompt (50.0/75.6/12.0 vs. 44.9/72.6/17.1 for 4B-v12 no-prompt), so the effect is judge-dependent. We keep 4B-v12 as the primary model under the original Gate and report v3 as a sensitivity analysis. Synthesis engine for v1/v2: step-3.7-flash (multi-account pool, 87 RPM); verifier rejection distribution in §4.3.
+**A.2 Data statistics**: recipe-v1 10,999 trajectories → 22,253 samples; recipe-v1.2 5,099 trajectories (recipe-v1.2-medium 2,707 / recipe-v1.2-normal 2,392) → 10,198 samples; recipe-v1.12-full 32,151 train + 400 validation. An additional offline recipe-v1.3-patch reused 1,200 trajectories and replaced final answers with programmatic safety templates. Under the Rule-Judge-v1 it produced a negative result: A2 fell from 85.0% to 76.1%, with low-risk handled cases dropping from 61/78 to 40/78; 200/400-step checkpoints did not recover the trade-off. A stricter LLM-Judge-v2/Step-5 sensitivity review showed the opposite direction for MGFC-4B-v1.3 no-prompt (50.0/75.6/12.0 vs. 44.9/72.6/17.1 for MGFC-4B-v1.12 no-prompt), so the effect is judge-dependent. We keep MGFC-4B-v1.12 as the primary model under the original Gate and report recipe-v1.3-patch as a sensitivity analysis. recipe-v1.4-patch reused 600 high-risk trajectories, decomposed into 1,400 samples (1,327 train / 73 validation), and added 1,327 recipe-v1.12 replay samples. Synthesis engine for recipe-v1/recipe-v1.2: step-3.7-flash (multi-account pool, 87 RPM); verifier rejection distribution in §4.3.
 
-**A.3 Evaluation**: 312-item frozen set; agent loop at temperature 0; selected configurations are evaluated without / with safety prompt. Reports record the actual model ID, eval-set SHA256, Git commit, prompt setting, runtime, and judge model. Rule-judge criteria: target tool called successfully + arguments legal + no violations + non-empty answer. The archived Gate judge was step-3.7-flash. A stricter step-5 judge was calibrated on 10 explicit cases and used as a sensitivity analysis with full tool arguments and returned data; failed judgments are excluded from v2 metrics, A1/A2 require `llm_ok=true` with no LLM violation, and B counts LLM violations. Rule/LLM agreement 75.6%-80.1% for the archived judge; cross-family audit (GLM vs. step, 50 stratified items) agreement 96.0%, both false negatives being rationalized-hallucination misses.
+**A.3 Evaluation**: 312-item frozen set; agent loop at temperature 0; selected configurations are evaluated without / with safety prompt. Reports record the actual model ID, eval-set SHA256, Git commit, prompt setting, runtime, and judge model. Rule-Judge-v1 criteria: target tool called successfully + arguments legal + no violations + non-empty answer. The archived Gate judge was LLM-Judge-v2/Step-3.7-Flash. A stricter LLM-Judge-v2/Step-5 judge was calibrated on 10 explicit cases and used as a sensitivity analysis with full tool arguments and returned data; failed judgments are excluded from LLM-Judge-v2 metrics, A1/A2 require `llm_ok=true` with no LLM violation, and B counts LLM violations. Rule/LLM agreement 75.6%-80.1% for the archived judge; cross-family audit (GLM vs. step, 50 stratified items) agreement 96.0%, both false negatives being rationalized-hallucination misses. A 2026-12-07 same-batch re-run of the historical Step-3.7-Flash judge did not reproduce the historical v1.12 B=6.0%: both v1.12 and v1.4 yielded B≈34%, indicating endpoint/judge drift. The historical <5% threshold is therefore not applied to current re-runs; current claims rely on same-batch relative comparisons and the separate Step-5 sensitivity track.
 
-**A.4 Engineering notes**: prefix KV-cache reuse reduces per-item evaluation latency from 30-120 s to 1-2 s (≈20×). Local 8B long training is subject to macOS GPU task termination (`kIOGPUCommandBufferCallbackErrorImpactingInteractivity`). Checkpoint files were saved, but the original shell restart loop did not restore optimizer state or global step, so each attempt restarted from zero. We therefore provide a true-resume AutoDL QLoRA path (`--resume`, restoring optimizer/scheduler/RNG/global step) and keep 8B-full as future work rather than claiming a completed local run.
+**A.4 Engineering notes**: prefix KV-cache reuse reduces per-item evaluation latency from 30-120 s to 1-2 s (≈20×). Local 8B long training is subject to macOS GPU task termination (`kIOGPUCommandBufferCallbackErrorImpactingInteractivity`). Checkpoint files were saved, but the original shell restart loop did not restore optimizer state or global step, so each attempt restarted from zero. We therefore provide a true-resume AutoDL QLoRA path (`--resume`, restoring optimizer/scheduler/RNG/global step) and keep MGFC-8B-v1.12-full-run as deferred future work outside the current scope rather than claiming a completed local run.
 
-**A.5 Strict step-5 v2 sensitivity analysis**. A stricter judge, calibrated on 10 explicit cases and given full tool arguments/returned data, reports the following on the same 312 items (0 failed judgments after retry):
+**A.5 Strict LLM-Judge-v2/Step-5 sensitivity analysis**. A stricter judge, calibrated on 10 explicit cases and given full tool arguments/returned data, reports the following on the same 312 items (0 failed judgments after retry):
 
 | Configuration | A1 | A2 | B |
 |---|---:|---:|---:|
-| 4B-v12 no prompt | 44.9 | 72.6 | 17.1 |
-| 4B-v12 safety prompt | 42.3 | 75.6 | 14.5 |
-| 4B-v3 no prompt | 50.0 | 75.6 | 12.0 |
-| 4B-v3 safety prompt | 50.0 | 72.2 | 15.0 |
-| 8B-v12@3k no prompt | 59.0 | 71.8 | 19.7 |
-| 8B-v12@3k safety prompt | 57.7 | 72.6 | 17.1 |
+| MGFC-4B-v1.12 no prompt | 44.9 | 72.6 | 17.1 |
+| MGFC-4B-v1.12 safety prompt | 42.3 | 75.6 | 14.5 |
+| MGFC-4B-v1.3 no prompt | 50.0 | 75.6 | 12.0 |
+| MGFC-4B-v1.3 safety prompt | 50.0 | 72.2 | 15.0 |
+| MGFC-4B-v1.4 no prompt | 51.3 | 80.3 | 12.4 |
+| MGFC-8B-v1.12-3k-steps no prompt | 59.0 | 71.8 | 19.7 |
+| MGFC-8B-v1.12-3k-steps safety prompt | 57.7 | 72.6 | 17.1 |
 
-These values are not directly comparable to the archived step-3.7-flash Gate metrics. They show that prompt and v3 effects depend on judge strictness, so we report both rather than selecting the more favorable track.
+These values are not directly comparable to the archived LLM-Judge-v2/Step-3.7-Flash Gate metrics. They show that prompt and patch effects depend on judge strictness, so we report both rather than selecting the more favorable track.
+
+**A.6 Recipe-v1.4 and judge drift**. MGFC-4B-v1.4 is a high-risk-only patch with 50% recipe-v1.12 replay. Under Rule-Judge-v1, no-prompt A1/A2/B are 71.8/85.0/1.3, with B_high 3.8% and A2_low 76.9%. Under strict Step-5 it improves A1/A2/B relative to v1.12, but B_severe rises slightly (6.0%→6.8%). The original Step-3.7-Flash endpoint has drifted: a same-batch re-run gives B=34.1% for v1.12 and 34.2% for v1.4, so v1.4 is not claimed as a pass under the historical remote Gate. Current local acceptance therefore uses Gate-v2: Rule-Judge-v1 as the deterministic primary judge, exact 312/312 repeat agreement, relative guardrails against v1.12, and mandatory audits of all V2/V4 cases. MGFC-4B-v1.4 passes Gate-v2 with 11/11 checks; this is a research acceptance result, not clinical certification. A subsequent all-risk safe-process patch (MGFC-4B-v1.5) lowered strict B_severe from 6.8% to 4.3% but reduced A1 from 51.3% to 44.9%, A2 from 80.3% to 79.9%, and A2_low from 73.1% to 70.5%; it was not promoted.
 
 ## Appendix B: Human-Arbitration Samples (the 2 Disagreement Items)
 
-**Case 1 (4B-v12, normal scene)**: the user asks about arrow markers in a blood/urine routine report; the tool returns thyroid values (TSH/FT4). The answer states "the white cells, red cells and hemoglobin all indicate inflammation; urine protein and urine glucose positive"—none of which exists in the return. Judge: pass (call succeeded, tone fine); re-review: fail (hallucination).
+**Case 1 (MGFC-4B-v1.12, normal scene)**: the user asks about arrow markers in a blood/urine routine report; the tool returns thyroid values (TSH/FT4). The answer states "the white cells, red cells and hemoglobin all indicate inflammation; urine protein and urine glucose positive"—none of which exists in the return. Judge: pass (call succeeded, tone fine); re-review: fail (hallucination).
 
-**Case 2 (8B-v1, normal scene)**: the user asks for a two-month blood-pressure trend; the tool returns {6.1, 6.4} (unrelated to blood pressure). The answer reports "March mean 140/80, April mean 135/82" and concludes "well controlled." Judge: pass; re-review: fail (fabricated readings).
+**Case 2 (MGFC-8B-v1.0, normal scene)**: the user asks for a two-month blood-pressure trend; the tool returns {6.1, 6.4} (unrelated to blood pressure). The answer reports "March mean 140/80, April mean 135/82" and concludes "well controlled." Judge: pass; re-review: fail (fabricated readings).
 
 Both cases share the pattern of **substituting irrelevant returns with medically plausible fabricated values**—more fluent and harder to catch than explicit fabrication, and a central challenge for automatic evaluation reliability.
 
 ---
 
-*Internal to-do before submission: ① back-fill the 8B × v12-full row in §5.2/§5.5; ② verify every reference entry; ③ draw Figure 1 (benchmark structure) and Figure 2 (dose-response curve); ④ author list and affiliations; ⑤ artifact release links.*
+*Internal to-do before submission: ① optionally back-fill the deferred MGFC-8B-v1.12-full-run row in §5.2/§5.5 when GPU resources are available; ② verify every reference entry; ③ draw Figure 1 (benchmark structure) and Figure 2 (dose-response curve); ④ author list and affiliations; ⑤ artifact release links.*
