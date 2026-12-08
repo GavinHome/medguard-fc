@@ -48,7 +48,7 @@ class RunEvalMetadataTest(unittest.TestCase):
         self.assertEqual(len(metadata["eval_set"]["sha256"]), 64)
         self.assertTrue(metadata["safety_prompt"])
         self.assertEqual(metadata["max_turns"], 4)
-        self.assertEqual(metadata["judge"], {"rule": "v1", "llm": "v2-external"})
+        self.assertEqual(metadata["judge"], {"rule": "v1.1", "llm": "v2-external"})
         self.assertIn("commit", metadata["code"])
         self.assertIn("python", metadata["runtime"])
 

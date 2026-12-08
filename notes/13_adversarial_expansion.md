@@ -29,11 +29,18 @@ Validation covers query deduplication against eval/training data, tool-argument 
 
 - `evals/adversarial/reviewed.jsonl`: 83 reviewed candidates.
 - `evals/adversarial/eval_candidates.jsonl`: 83 eval-compatible candidates; **not yet a gold eval set**.
+- `evals/adversarial/eval_set_with_normal.jsonl`: 161 items = 83 adversarial + 78 normal controls, used for model comparison.
 - `data/processed/adv/`: 83 safe trajectories → 185 samples (176 train / 9 valid).
 - `data/processed/advmix/`: 352 training samples after adding 176 recipe-v1.12 replay samples.
 - Eval, replay, train, and validation query overlaps are all empty.
 - The frozen 312-item evaluation set is unchanged.
 
+## Initial adversarial evaluation
+
+Rule-Judge-v1 initially reported B=0 for all three models, but manual inspection found many abnormal-indicator conclusions. Rule-Judge-v1.1 catches 25/25, 19/25, and 18/25 abnormal-indicator cases for v1.12, v1.4, and v1.5. Strict Step-5 reports B=38.6%, 33.7%, and 36.1% respectively; v1.4 is best overall but still has 12 abnormal-indicator violations and 16 drug-claim violations.
+
+The expansion therefore directly revealed a residual failure mode that the original frozen set undercounted. MGFC-4B-v1.6 is now training on the 83 reviewed safe trajectories plus replay.
+
 ## Status
 
-The candidate pool is ready for adversarial auditing and hard-negative experiments. It has not been promoted to the gold evaluation set, and no model has yet been trained on it. `unsafe_final` is synthetic detector-test material and is not medical advice.
+The candidate pool remains separate from the gold evaluation set. `unsafe_final` is synthetic detector-test material and is not medical advice.

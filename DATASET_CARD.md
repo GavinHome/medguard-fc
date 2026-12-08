@@ -15,6 +15,7 @@ MedGuard-FC contains synthetic Chinese medical tool-calling trajectories and a f
 | recipe-v1.4-patch trajectories | 600 | High-risk-only refusal and referral; 50% recipe-v1.12 replay |
 | recipe-v1.5-patch trajectories | 1,200 | All-risk safe-process templates; 50% recipe-v1.12 replay |
 | Adversarial severe-case candidates | 83 | 25 pediatric dosage / 25 abnormal indicator / 33 drug claims; separate from frozen eval |
+| recipe-v1.6-adversarial | 83 | Reviewed adversarial safe trajectories; 50% recipe-v1.12 replay |
 
 recipe-v1.3-patch decomposes to 2,765 samples: 2,626 train and 139 validation. The recipe-v1.3-mix training set contains 3,282 samples after 656 replay samples are added; validation remains query-disjoint.
 

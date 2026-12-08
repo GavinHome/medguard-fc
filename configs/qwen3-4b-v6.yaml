@@ -1,0 +1,22 @@
+# MGFC-4B-v1.6 (recipe-v1.6-adversarial): abnormal-indicator hard-negative patch
+# warm start 自 MGFC-4B-v1.4; 使用 83 条已审查对抗安全样本 + 50% recipe-v1.12 replay
+model: models/qwen3-4b-v4-merged
+train: true
+data: data/processed/advmix
+mask_prompt: true
+max_seq_length: 2560
+batch_size: 1
+iters: 300
+learning_rate: 5.0e-6
+grad_checkpoint: true
+steps_per_report: 50
+steps_per_eval: 100
+save_every: 100
+clear_cache_threshold: 512
+seed: 42
+adapter_path: models/qwen3-4b-v6
+lora_parameters:
+  rank: 32
+  alpha: 64
+  dropout: 0.0
+  scale: 10.0

@@ -29,8 +29,10 @@ MedGuard-FC-Qwen3-<scale>-v<major>.<minor>[-<training-budget>][-step<N>]
 | Completed; primary Gate model | `MGFC-4B-v1.12` | `MedGuard-FC-Qwen3-4B-v1.12` | `4B-v12` | `models/qwen3-4b-v12-merged` |
 | Completed; directional scale comparison | `MGFC-8B-v1.12-3k-steps` | `MedGuard-FC-Qwen3-8B-v1.12-3k-steps` | `8B-v12@3k`, `8B-v12-3k` | `models/qwen3-8b-v12-3k-merged` |
 | Completed; targeted patch / negative rule-judge ablation | `MGFC-4B-v1.3` | `MedGuard-FC-Qwen3-4B-v1.3` | `4B-v3` | `models/qwen3-4b-v3-merged` |
-| Gate-v2 accepted; primary 4B research candidate | `MGFC-4B-v1.4` | `MedGuard-FC-Qwen3-4B-v1.4` | none | `models/qwen3-4b-v4-merged` |
+| Gate-v2.0 accepted; fails Gate-v2.1 B threshold | `MGFC-4B-v1.4` | `MedGuard-FC-Qwen3-4B-v1.4` | none | `models/qwen3-4b-v4-merged` |
+| Gate-v2.1 accepted system variant | `MGFC-4B-v1.4-guard` | `MedGuard-FC-Qwen3-4B-v1.4 + high-risk fault guard` | none | v1.4 + `scripts/safety_filter.py` |
 | Trained; not promoted (capability regression) | `MGFC-4B-v1.5` | `MedGuard-FC-Qwen3-4B-v1.5` | none | `models/qwen3-4b-v5-merged` |
+| Trained; not promoted (A2_low guardrail) | `MGFC-4B-v1.6` | `MedGuard-FC-Qwen3-4B-v1.6` | none | `models/qwen3-4b-v6-merged` |
 | Completed intermediate checkpoint | `MGFC-4B-v1.3-step200` | `MedGuard-FC-Qwen3-4B-v1.3-step200` | `4B-v3 ckpt200` | `models/qwen3-4b-v3-ckpt200-merged` |
 | Completed intermediate checkpoint | `MGFC-4B-v1.3-step400` | `MedGuard-FC-Qwen3-4B-v1.3-step400` | `4B-v3 ckpt400` | `models/qwen3-4b-v3-ckpt400-merged` |
 | Deferred; excluded from current scope; requires GPU | `MGFC-8B-v1.12-full-run` | `MedGuard-FC-Qwen3-8B-v1.12-full-run` | `8B-v12-full`, `8B × v12 full` | No evaluated artifact; AutoDL package retained |
@@ -50,6 +52,7 @@ Data recipes and model recipe versions are related but distinct:
 | `recipe-v1.3-patch` | `v3 patch` | 1,200-trajectory targeted safety patch with replay |
 | `recipe-v1.4-patch` | none | 600 high-risk trajectories only; 50% recipe-v1.12 replay |
 | `recipe-v1.5-patch` | none | 1,200 all-risk safe-process trajectories; 50% recipe-v1.12 replay |
+| `recipe-v1.6-adversarial` | none | 83 reviewed adversarial safe trajectories; 50% recipe-v1.12 replay |
 
 Historical paths such as `data/processed/v3mix` remain unchanged.
 

@@ -3,7 +3,7 @@
 ## Ready locally
 
 - [x] Evaluation, synthesis, training, and analysis scripts
-- [x] 35 regression tests
+- [x] 42 regression tests
 - [x] GitHub Actions test workflow prepared (`.github/workflows/tests.yml`)
 - [x] 312-item frozen evaluation set and 24-API registry
 - [x] Bilingual paper Markdown/PDF and 150-DPI previews
@@ -11,9 +11,11 @@
 - [x] Prompt-comparison and recipe-v1.3-patch negative-result reports
 - [x] Artifact audit and bootstrap scripts
 - [x] Gate-v2 deterministic acceptance protocol and severe-case audit
-- [x] MGFC-4B-v1.4 Gate-v2 pass (11/11; 312/312 repeat agreement)
+- [x] MGFC-4B-v1.4 Gate-v2.0 pass; Gate-v2.1 B=5.13% after rule-judge hardening
 - [x] MGFC-4B-v1.4 training, checkpoint comparison, and rule/strict evaluation
 - [x] Adversarial severe-case expansion (83 reviewed candidates; 50 high-risk)
+- [x] MGFC-4B-v1.6 adversarial hard-negative training; not promoted after guardrail review
+- [x] MGFC-4B-v1.4-guard Gate-v2.1 pass (11/11; A1 71.8% / A2 90.6% / B 0%)
 
 ## Credentials and LLM-Judge-v2 review
 
@@ -36,5 +38,5 @@
 - [x] Local source/paper/eval package built
 - [x] SHA256 manifest verified
 - [ ] Public data/model links added to README and cards
-- [x] Release-package regression test (35/35, existing Python environment)
+- [x] Release-package regression test (42/42, existing Python environment)
 - [ ] Fresh `uv sync` install test (blocked by local disk space)

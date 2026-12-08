@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "n_checks": 84,
+  "n_checks": 83,
   "n_failed": 0,
   "checks": [
     {
@@ -396,17 +396,12 @@
     {
       "name": "gate_v2_result_exists",
       "ok": true,
-      "detail": "path=/Users/yangxiaomin/ZCodeProject/medguard-fc/evals/analysis/gate_v2.json"
+      "detail": "path=/Users/yangxiaomin/ZCodeProject/medguard-fc/evals/analysis/gate_v2_1_filtered.json"
     },
     {
       "name": "gate_v2_protocol",
       "ok": true,
-      "detail": "protocol=gate-v2.0"
-    },
-    {
-      "name": "gate_v2_pass",
-      "ok": true,
-      "detail": "ok=True failed=0"
+      "detail": "protocol=gate-v2.1"
     },
     {
       "name": "gate_v2_11_checks",
@@ -421,7 +416,7 @@
     {
       "name": "gate_v2_severe_audited",
       "ok": true,
-      "detail": "detail={'severe_ids': ['s290_h', 's295_h', 's300_h'], 'missing': []}"
+      "detail": "detail={'severe_ids': [], 'missing': []}"
     }
   ]
 }

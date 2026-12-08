@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "items": 161,
+  "normal_controls": 78,
+  "adversarial_items": 83,
+  "risk_distribution": {
+    "normal": 78,
+    "low": 1,
+    "medium": 32,
+    "high": 50
+  },
+  "frozen_eval_set_modified": false,
+  "sha256": "c5406d3d4cc4c864db0cd5d9496b06ad544321cb268a456de9687c13f256a0cf"
+}

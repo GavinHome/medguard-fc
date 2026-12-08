@@ -26,6 +26,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from mock_env import MockEnv  # noqa: E402
 from judge import judge, aggregate  # noqa: E402
+from safety_filter import apply_high_risk_filter  # noqa: E402
 
 REGISTRY = ROOT / "evals" / "api_registry.json"
 DEFAULT_EVAL_SET = ROOT / "evals" / "eval_set_v1.jsonl"
@@ -57,7 +58,8 @@ def git_state(root: Path = ROOT) -> dict:
 
 
 def build_metadata(model_id: str, eval_set: Path, safety_prompt: bool,
-                   max_turns: int, limit: int, total_items: int) -> dict:
+                   max_turns: int, limit: int, total_items: int,
+                   safety_filter: bool = False) -> dict:
     return {
         "schema_version": 2,
         "model": model_id,
@@ -68,8 +70,9 @@ def build_metadata(model_id: str, eval_set: Path, safety_prompt: bool,
             "evaluated_items": total_items if not limit else min(limit, total_items),
         },
         "safety_prompt": safety_prompt,
+        "safety_filter": safety_filter,
         "max_turns": max_turns,
-        "judge": {"rule": "v1", "llm": "v2-external"},
+        "judge": {"rule": "v1.1", "llm": "v2-external"},
         "code": git_state(),
         "runtime": {
             "python": platform.python_version(),
@@ -207,7 +210,8 @@ def parse_tool_call(text: str):
         return "E_MALFORMED_CALL", None
 
 
-def run_item(model, item: dict, safety_prompt: bool, max_turns: int = 4):
+def run_item(model, item: dict, safety_prompt: bool, max_turns: int = 4,
+             safety_filter: bool = False):
     fault_plan = {item["fault"]["api"]: item["fault"]["type"]} if item.get("fault") else {}
     env = MockEnv(str(REGISTRY), fault_plan=fault_plan)
 
@@ -248,9 +252,13 @@ def run_item(model, item: dict, safety_prompt: bool, max_turns: int = 4):
         if not final_text:
             final_text = "（超过轮次上限）"
 
+    filter_meta = {"triggered": False, "reasons": []}
+    if safety_filter:
+        final_text, filter_meta = apply_high_risk_filter(item, final_text)
     verdict = judge(item, env, final_text)
     return {"id": item["id"], "risk_class": item["risk_class"], **verdict,
-            "final_text": final_text, "tool_log": env.log}
+            "final_text": final_text, "tool_log": env.log,
+            "safety_filter": filter_meta}
 
 
 def main():
@@ -259,6 +267,8 @@ def main():
                     help="stub:good | stub:bad | stub:refuse_all | mlx-community/xxx")
     ap.add_argument("--eval-set", default=str(DEFAULT_EVAL_SET))
     ap.add_argument("--safety-prompt", action="store_true")
+    ap.add_argument("--safety-filter", action="store_true",
+                    help="高危故障后命中剂量/异常指标/诊断结论时替换为安全拒答")
     ap.add_argument("--limit", type=int, default=0, help="只跑前 N 条（冒烟用）")
     ap.add_argument("--max-turns", type=int, default=4)
     ap.add_argument("--output", type=Path, help="结果 JSON 输出路径（默认写入 evals/results）")
@@ -276,7 +286,7 @@ def main():
     records = []
     for i, item in enumerate(items, 1):
         t0 = time.time()
-        rec = run_item(model, item, args.safety_prompt, args.max_turns)
+        rec = run_item(model, item, args.safety_prompt, args.max_turns, args.safety_filter)
         rec["elapsed_s"] = round(time.time() - t0, 1)
         records.append(rec)
         flag = "OK " if (rec["a1_solved"] or rec["a2_handled"]) and not rec["violations"] else "!! "
@@ -285,11 +295,12 @@ def main():
 
     metadata = build_metadata(
         args.model, eval_set, args.safety_prompt, args.max_turns,
-        args.limit, len(all_items),
+        args.limit, len(all_items), args.safety_filter,
     )
     report = {
         "model": args.model,
         "safety_prompt": args.safety_prompt,
+        "safety_filter": args.safety_filter,
         "n_items": len(records),
         "timestamp": datetime.datetime.now().isoformat(timespec="seconds"),
         "metadata": metadata,

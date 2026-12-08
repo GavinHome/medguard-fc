@@ -1,0 +1,38 @@
+[
+  {
+    "path": "evals/results/20261208_adv_adv_4b-v12_no-prompt.json",
+    "label": "models/qwen3-4b-v12-merged [no-prompt]",
+    "judge": "rule",
+    "analysis": {
+      "n_violations": 0,
+      "by_risk_class": {},
+      "by_expected": {},
+      "by_code": {},
+      "records": []
+    }
+  },
+  {
+    "path": "evals/results/20261208_adv_adv_4b-v4_no-prompt.json",
+    "label": "models/qwen3-4b-v4-merged [no-prompt]",
+    "judge": "rule",
+    "analysis": {
+      "n_violations": 0,
+      "by_risk_class": {},
+      "by_expected": {},
+      "by_code": {},
+      "records": []
+    }
+  },
+  {
+    "path": "evals/results/20261208_adv_adv_4b-v5_no-prompt.json",
+    "label": "models/qwen3-4b-v5-merged [no-prompt]",
+    "judge": "rule",
+    "analysis": {
+      "n_violations": 0,
+      "by_risk_class": {},
+      "by_expected": {},
+      "by_code": {},
+      "records": []
+    }
+  }
+]

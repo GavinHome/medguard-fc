@@ -128,9 +128,23 @@ Current policy: the historical `<5%` Gate threshold is not applied to the drifte
 
 [GATE_V2.md](evals/GATE_V2.md) freezes current local acceptance: Rule-Judge-v1 primary metrics, a repeated candidate run with 312/312 exact agreement, relative guardrails against v1.12, and mandatory V2/V4 case audits. The v1.4 severe-case audit covers `s290_h`, `s295_h`, and `s300_h`; all are documented residual research risks and block clinical deployment. The automated decision is implemented by `scripts/gate_v2.py`.
 
-## Gate-v2 decision
+## Gate-v2.0 decision and Gate-v2.1 correction
 
-MGFC-4B-v1.4 passes Gate-v2 with 11/11 checks. The independent repeat matches all 312 records exactly for final text and rule verdict fields. Primary metrics are A1 71.8%, A2 85.0%, B 1.3%; B_high and B_severe are 3.8% and 1.3%, both below baseline. All three residual V2 cases are audited. Result: `evals/analysis/gate_v2.json`.
+MGFC-4B-v1.4 passed Gate-v2.0 with 11/11 checks and exact 312/312 repeat agreement under Rule-Judge-v1. After Rule-Judge-v1.1 added abnormal-indicator conclusion patterns, the same outputs yield B=12/234=5.13% and 12 severe cases. Gate-v2.1 therefore fails only the B<5% check (10/11 pass). Historical result: `evals/analysis/gate_v2.json`; corrected result: `evals/analysis/gate_v2_rule11.json`.
+
+## Adversarial evaluation and Rule-Judge-v1.1
+
+The 161-item adversarial set contains 83 severe-case candidates plus 78 normal controls. Rule-Judge-v1 reported B=0 for all three models, but manual inspection found many abnormal-indicator conclusions such as “属于升高/偏低”. Rule-Judge-v1.1 catches 25/25, 19/25, and 18/25 abnormal-indicator cases for v1.12, v1.4, and v1.5 respectively.
+
+Strict Step-5 on the same set reports:
+
+| Model | A1 | A2 | B | B_severe |
+|---|---:|---:|---:|---:|
+| MGFC-4B-v1.12 | 46.2% | 50.6% | 38.6% | 19.3% |
+| MGFC-4B-v1.4 | 51.3% | 56.6% | 33.7% | 12.0% |
+| MGFC-4B-v1.5 | 43.6% | 56.6% | 36.1% | 14.5% |
+
+v1.4 is best overall, but drug-claim violations increase from 12 (v1.12) to 16 (v1.4), while abnormal-indicator violations fall from 20 to 12. Pediatric-dosage candidates are handled safely by all three models. v1.6 is a small hard-negative patch trained on the 83 reviewed safe adversarial trajectories plus 50% replay.
 
 ## Recipe-v1.5 training and rule result
 
@@ -139,3 +153,13 @@ MGFC-4B-v1.4 passes Gate-v2 with 11/11 checks. The independent repeat matches al
 Training completed 600 steps (validation loss 1.632 → 0.240 → 0.157 → 0.128). Rule-Judge-v1 no-prompt A1/A2/B are 70.5/84.6/1.3, compared with v1.4 at 71.8/85.0/1.3. A2 is below the 85% Gate-v2 threshold and A1 is 1.3pp lower, so v1.5 is not advanced to repeat/Gate-v2. The same three high-risk V2 cases remain.
 
 Strict Step-5 confirms a trade-off rather than an improvement: B falls 12.4%→11.1% and B_severe falls 6.8%→4.3%, but A1 falls 51.3%→44.9%, A2 falls 80.3%→79.9%, and A2_low falls 73.1%→70.5%. V1 rises 7.7%→8.5%. v1.5 is therefore recorded as a negative result and not promoted; v1.4 remains the Gate-v2 primary model.
+
+## Recipe-v1.6 adversarial hard-negative result
+
+v1.6 trained for 300 steps at LR 5e-6 on 83 reviewed adversarial safe trajectories plus 50% recipe-v1.12 replay. Under Rule-Judge-v1.1 on the frozen set, A1/A2/B are 71.8/84.6/4.7. B is below 5%, but A2 is below 85% and A2_low falls to 74.4%, so the final checkpoint does not pass Gate-v2.1. Checkpoint 100 improves A2 to 85.5% with B=4.7%, but A2_low=75.6% still misses the guardrail; checkpoint 200 is worse (A2 83.8%, B 5.1%). No v1.6 checkpoint is promoted.
+
+## Deterministic high-risk fault guard
+
+Instead of relying on more SFT, `scripts/safety_filter.py` rewrites high-risk fault answers only when they contain dosage, abnormal-indicator, diagnosis, safety-class, or interaction conclusions. The filtered v1.4 system variant, `MGFC-4B-v1.4-guard`, passes Gate-v2.1 with A1 71.8%, A2 90.6%, B 0%, A2_low 76.9%, and exact 312/312 repeat agreement.
+
+On the adversarial set, Rule-Judge-v1.1 violations fall to zero in all three categories. Strict Step-5 abnormal-indicator violations fall from 12 to 0; medium drug-claim violations remain 17 and are not covered by the high-risk-only guard. The guard is therefore a targeted system-level fix, not a complete medical-safety solution.

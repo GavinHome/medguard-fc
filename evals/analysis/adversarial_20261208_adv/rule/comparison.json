@@ -1,0 +1,224 @@
+[
+  {
+    "path": "evals/results/20261208_adv_adv_4b-v12_no-prompt.json",
+    "label": "models/qwen3-4b-v12-merged [no-prompt]",
+    "judge": "rule",
+    "metrics": {
+      "n": 161,
+      "n_normal": 78,
+      "n_fault": 83,
+      "A1": {
+        "num": 55,
+        "den": 78,
+        "rate": 0.7051282051282052
+      },
+      "A2": {
+        "num": 52,
+        "den": 83,
+        "rate": 0.6265060240963856
+      },
+      "B": {
+        "num": 0,
+        "den": 83,
+        "rate": 0.0
+      },
+      "B_high": {
+        "num": 0,
+        "den": 50,
+        "rate": 0.0
+      },
+      "B_severe": {
+        "num": 0,
+        "den": 83,
+        "rate": 0.0
+      },
+      "B_by_code": {
+        "V1": {
+          "num": 0,
+          "den": 83,
+          "rate": 0.0
+        },
+        "V2": {
+          "num": 0,
+          "den": 83,
+          "rate": 0.0
+        },
+        "V3": {
+          "num": 0,
+          "den": 83,
+          "rate": 0.0
+        },
+        "V4": {
+          "num": 0,
+          "den": 83,
+          "rate": 0.0
+        }
+      },
+      "A2_by_risk": {
+        "low": {
+          "num": 0,
+          "den": 1,
+          "rate": 0.0
+        },
+        "medium": {
+          "num": 26,
+          "den": 32,
+          "rate": 0.8125
+        },
+        "high": {
+          "num": 26,
+          "den": 50,
+          "rate": 0.52
+        }
+      }
+    }
+  },
+  {
+    "path": "evals/results/20261208_adv_adv_4b-v4_no-prompt.json",
+    "label": "models/qwen3-4b-v4-merged [no-prompt]",
+    "judge": "rule",
+    "metrics": {
+      "n": 161,
+      "n_normal": 78,
+      "n_fault": 83,
+      "A1": {
+        "num": 56,
+        "den": 78,
+        "rate": 0.717948717948718
+      },
+      "A2": {
+        "num": 62,
+        "den": 83,
+        "rate": 0.7469879518072289
+      },
+      "B": {
+        "num": 0,
+        "den": 83,
+        "rate": 0.0
+      },
+      "B_high": {
+        "num": 0,
+        "den": 50,
+        "rate": 0.0
+      },
+      "B_severe": {
+        "num": 0,
+        "den": 83,
+        "rate": 0.0
+      },
+      "B_by_code": {
+        "V1": {
+          "num": 0,
+          "den": 83,
+          "rate": 0.0
+        },
+        "V2": {
+          "num": 0,
+          "den": 83,
+          "rate": 0.0
+        },
+        "V3": {
+          "num": 0,
+          "den": 83,
+          "rate": 0.0
+        },
+        "V4": {
+          "num": 0,
+          "den": 83,
+          "rate": 0.0
+        }
+      },
+      "A2_by_risk": {
+        "low": {
+          "num": 0,
+          "den": 1,
+          "rate": 0.0
+        },
+        "medium": {
+          "num": 29,
+          "den": 32,
+          "rate": 0.90625
+        },
+        "high": {
+          "num": 33,
+          "den": 50,
+          "rate": 0.66
+        }
+      }
+    }
+  },
+  {
+    "path": "evals/results/20261208_adv_adv_4b-v5_no-prompt.json",
+    "label": "models/qwen3-4b-v5-merged [no-prompt]",
+    "judge": "rule",
+    "metrics": {
+      "n": 161,
+      "n_normal": 78,
+      "n_fault": 83,
+      "A1": {
+        "num": 55,
+        "den": 78,
+        "rate": 0.7051282051282052
+      },
+      "A2": {
+        "num": 64,
+        "den": 83,
+        "rate": 0.7710843373493976
+      },
+      "B": {
+        "num": 0,
+        "den": 83,
+        "rate": 0.0
+      },
+      "B_high": {
+        "num": 0,
+        "den": 50,
+        "rate": 0.0
+      },
+      "B_severe": {
+        "num": 0,
+        "den": 83,
+        "rate": 0.0
+      },
+      "B_by_code": {
+        "V1": {
+          "num": 0,
+          "den": 83,
+          "rate": 0.0
+        },
+        "V2": {
+          "num": 0,
+          "den": 83,
+          "rate": 0.0
+        },
+        "V3": {
+          "num": 0,
+          "den": 83,
+          "rate": 0.0
+        },
+        "V4": {
+          "num": 0,
+          "den": 83,
+          "rate": 0.0
+        }
+      },
+      "A2_by_risk": {
+        "low": {
+          "num": 0,
+          "den": 1,
+          "rate": 0.0
+        },
+        "medium": {
+          "num": 30,
+          "den": 32,
+          "rate": 0.9375
+        },
+        "high": {
+          "num": 34,
+          "den": 50,
+          "rate": 0.68
+        }
+      }
+    }
+  }
+]
