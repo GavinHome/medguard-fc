@@ -15,8 +15,9 @@
 | Gate-v2 稳定验收协议 | ✅ | `evals/GATE_V2.md`、`scripts/gate_v2.py`、V2/V4 严重案例审计；远端裁判仅作敏感性分析 |
 | recipe-v1.4 high-risk-only 数据、训练与 Gate-v2 | ✅ | 600 轨迹 / 1,400 样本 / 1,327 replay；800 步训练完成；规则 no-prompt 71.8/85.0/1.3；Gate-v2 11/11 通过，312/312 复跑一致；严格 Step-5 51.3/80.3/12.4 |
 | recipe-v1.5 全风险安全过程训练与复评 | ✅ | 1,200 轨迹 / 2,765 样本 / 2,628 replay；600 步训练完成；规则 no-prompt 70.5/84.6/1.3；严格 B_severe 降至 4.3% 但 A1/A2/A2_low 下降；未推广，v1.4 保留 |
+| 严重错误对抗扩写 | ✅ | 83 条候选（50 high-risk）通过程序化验证与人工安全回答审查；独立评测候选与 185 个安全训练样本；冻结 312 集未改 |
 | bootstrap CI 可复现 | ✅ | `scripts/bootstrap_metrics.py`；`evals/analysis/bootstrap_4b_v12.md` |
-| 产物完整性审计 | ✅ | `scripts/audit_artifacts.py`；v4/v5 数据、诊断 schema 与 Gate-v2 结果审计 66/66 通过（`evals/analysis/safety_diagnostics/audit.json`） |
+| 产物完整性审计 | ✅ | `scripts/audit_artifacts.py`；v4/v5、对抗数据、诊断 schema 与 Gate-v2 结果审计 84/84 通过（`evals/analysis/safety_diagnostics/audit.json`） |
 | MGFC-4B-v1.12 剩余违规分析 | ✅ | `notes/06_v3_error_analysis.md`；`evals/analysis/4b_v12_baseline_recheck/` |
 | MGFC-4B-v1.3 离线数据与安全模板 | ✅ | `scripts/build_train_v3.py`；`data/processed/v3/manifest.json` |
 | MGFC-4B-v1.3 训练配置与脚本 | ✅ | `configs/qwen3-4b-v3.yaml`；`scripts/run_4b_v3.sh` |
@@ -35,7 +36,7 @@
 - 产物完整性审计：`scripts/audit_artifacts.py`，当前 46/46 检查通过，结果在 `evals/analysis/audit_artifacts_20261205.json`
 - recipe-v1.3 checkpoint 对比与违规清单：`evals/analysis/v3_checkpoint_sweep/comparison.md`
 - LLM-Judge-v2 六组报告完整性审计：38/38 通过，结果在 `evals/analysis/audit_v2_artifacts_20261205.json`
-- 当前 32 项回归测试通过（v0.1.0 发布时为 22 项）。
+- 当前 35 项回归测试通过（v0.1.0 发布时为 22 项）。
 - 代码审查发现并修复 recipe-v1.3-patch 验证泄漏：现按轨迹切分，train/valid/mixed query 重叠均为 0；复查确认无剩余阻塞问题。
 - 同时修复：提示词对照默认不复用旧报告、LLM 布尔严格解析、裁判一致率只统计判定成功样本、评测哈希强校验、checkpoint 完整性检查、API 续跑失败警告。
 - 边界保护：单轨迹建集直接报错；无有效 LLM-Judge-v2 判定时拒绝输出 0% 指标；LLM 一致率控制台与 JSON 口径一致。

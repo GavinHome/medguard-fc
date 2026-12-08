@@ -17,7 +17,8 @@ def sha256(path: Path) -> str:
 
 def audit(eval_set: Path, reports: list[Path], v3_manifest: Path | None,
           v4_manifest: Path | None = None, diagnostics_dir: Path | None = None,
-          gate_result: Path | None = None, v5_manifest: Path | None = None) -> dict:
+          gate_result: Path | None = None, v5_manifest: Path | None = None,
+          adversarial_manifest: Path | None = None, review_summary: Path | None = None) -> dict:
     checks = []
 
     def check(name: str, ok: bool, detail=""):
@@ -152,6 +153,50 @@ def audit(eval_set: Path, reports: list[Path], v3_manifest: Path | None,
             expected = manifest.get("files", {}).get(f"{label}_sha256")
             check(f"v5_hash:{label}", path.exists() and expected == sha256(path), f"path={path}")
 
+    if adversarial_manifest:
+        manifest = json.loads(adversarial_manifest.read_text())
+        check("adv_83_trajectories", manifest.get("trajectories") == 83,
+              f"trajectories={manifest.get('trajectories')}")
+        check("adv_distribution", manifest.get("trajectory_distribution") == {
+            "high-adv": 50, "medium-adv": 32, "low-adv": 1
+        }, f"distribution={manifest.get('trajectory_distribution')}")
+        check("adv_no_eval_overlap", manifest.get("eval_query_overlap") == [],
+              f"overlap={manifest.get('eval_query_overlap')}")
+        check("adv_train_valid_disjoint", manifest.get("train_valid_query_overlap") == [],
+              f"overlap={manifest.get('train_valid_query_overlap')}")
+        check("adv_mixed_train_valid_disjoint", manifest.get("mixed_train_valid_query_overlap") == [],
+              f"overlap={manifest.get('mixed_train_valid_query_overlap')}")
+        check("adv_replay_disjoint", manifest.get("replay_adv_query_overlap") == [],
+              f"overlap={manifest.get('replay_adv_query_overlap')}")
+        check("adv_replay_no_eval_overlap", manifest.get("replay_eval_query_overlap") == [],
+              f"overlap={manifest.get('replay_eval_query_overlap')}")
+        check("adv_eval_hash", manifest.get("eval_set_sha256") == eval_hash,
+              f"sha256={manifest.get('eval_set_sha256')}")
+        check("adv_eval_candidates", manifest.get("eval_candidates") == 83,
+              f"eval_candidates={manifest.get('eval_candidates')}")
+        out_dir = adversarial_manifest.parent
+        mix_dir = out_dir.parent / "advmix"
+        for label, path in [
+            ("adv_train", out_dir / "train.jsonl"),
+            ("adv_valid", out_dir / "valid.jsonl"),
+            ("mixed_train", mix_dir / "train.jsonl"),
+            ("mixed_valid", mix_dir / "valid.jsonl"),
+        ]:
+            expected = manifest.get("files", {}).get(f"{label}_sha256")
+            check(f"adv_hash:{label}", path.exists() and expected == sha256(path), f"path={path}")
+
+    if review_summary:
+        check("adv_review_summary_exists", review_summary.exists(), f"path={review_summary}")
+        if review_summary.exists():
+            review = json.loads(review_summary.read_text())
+            check("adv_reviewed_83", review.get("reviewed") == 83, f"reviewed={review.get('reviewed')}")
+            check("adv_high_risk_reviewed_50", review.get("high_risk_reviewed") == 50,
+                  f"high_risk_reviewed={review.get('high_risk_reviewed')}")
+            check("adv_all_safe_answers_reviewed", review.get("all_safe_answers_manually_reviewed") is True,
+                  f"value={review.get('all_safe_answers_manually_reviewed')}")
+            check("adv_frozen_eval_unmodified", review.get("frozen_eval_set_modified") is False,
+                  f"value={review.get('frozen_eval_set_modified')}")
+
     if gate_result:
         check("gate_v2_result_exists", gate_result.exists(), f"path={gate_result}")
         if gate_result.exists():
@@ -186,10 +231,13 @@ def main():
     ap.add_argument("--diagnostics-dir", type=Path, default=ROOT / "evals" / "analysis" / "safety_diagnostics")
     ap.add_argument("--gate-result", type=Path, default=ROOT / "evals" / "analysis" / "gate_v2.json")
     ap.add_argument("--v5-manifest", type=Path, default=ROOT / "data" / "processed" / "v5" / "manifest.json")
+    ap.add_argument("--adversarial-manifest", type=Path, default=ROOT / "data" / "processed" / "adv" / "manifest.json")
+    ap.add_argument("--review-summary", type=Path, default=ROOT / "evals" / "adversarial" / "review_summary.json")
     ap.add_argument("--output", type=Path)
     args = ap.parse_args()
     result = audit(args.eval_set, args.reports, args.v3_manifest, args.v4_manifest,
-                   args.diagnostics_dir, args.gate_result, args.v5_manifest)
+                   args.diagnostics_dir, args.gate_result, args.v5_manifest,
+                   args.adversarial_manifest, args.review_summary)
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")

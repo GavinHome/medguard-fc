@@ -23,11 +23,12 @@ This decision is recorded in `PLAN.md`, `README.md`, `NAMING.md`, `MODEL_CARD.md
 | MGFC-4B-v1.4 reproducibility | ✅ | Candidate and independent repeat match 312/312 records exactly |
 | MGFC-4B-v1.4 severe-case audit | ✅ | `evals/audit/gate_v2_severe_cases.md`; all V2 cases listed and dispositioned |
 | MGFC-4B-v1.5 negative result documented | ✅ | Rule 70.5/84.6/1.3; strict B_severe 4.3% but A1/A2/A2_low regress; not promoted |
+| Adversarial severe-case expansion | ✅ | 83 reviewed candidates (50 high-risk); separate eval candidates and safe training assets; frozen 312 set unchanged |
 | Paper and cards updated | ✅ | `paper/paper_en.md`, `paper/paper_zh.md`, `MODEL_CARD.md`, `DATASET_CARD.md` |
 | PDFs and previews rebuilt | ✅ | English 10 pages, Chinese 10 pages, 20 previews |
-| Regression tests | ✅ | 32/32 pass in workspace and release package |
-| Artifact audit | ✅ | 66/66 pass; `evals/analysis/safety_diagnostics/audit.json` |
-| Release packaging | ✅ | Development package builds; 32/32 package tests pass; secrets/data/models excluded |
+| Regression tests | ✅ | 35/35 pass in workspace and release package |
+| Artifact audit | ✅ | 84/84 pass; `evals/analysis/safety_diagnostics/audit.json` |
+| Release packaging | ✅ | Development package builds; 35/35 package tests pass; secrets/data/models excluded |
 | HuggingFace constraint | ✅ | No upload performed; `.env`, `data/`, `models/`, `evals/results/` remain excluded |
 | 8B full-run | ⏸ Deferred | Explicitly outside frozen scope; requires GPU; not counted as incomplete for this round |
 

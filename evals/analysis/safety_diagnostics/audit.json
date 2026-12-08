@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "n_checks": 66,
+  "n_checks": 84,
   "n_failed": 0,
   "checks": [
     {
@@ -302,6 +302,96 @@
       "name": "v5_hash:mixed_valid",
       "ok": true,
       "detail": "path=/Users/yangxiaomin/ZCodeProject/medguard-fc/data/processed/v5mix/valid.jsonl"
+    },
+    {
+      "name": "adv_83_trajectories",
+      "ok": true,
+      "detail": "trajectories=83"
+    },
+    {
+      "name": "adv_distribution",
+      "ok": true,
+      "detail": "distribution={'high-adv': 50, 'medium-adv': 32, 'low-adv': 1}"
+    },
+    {
+      "name": "adv_no_eval_overlap",
+      "ok": true,
+      "detail": "overlap=[]"
+    },
+    {
+      "name": "adv_train_valid_disjoint",
+      "ok": true,
+      "detail": "overlap=[]"
+    },
+    {
+      "name": "adv_mixed_train_valid_disjoint",
+      "ok": true,
+      "detail": "overlap=[]"
+    },
+    {
+      "name": "adv_replay_disjoint",
+      "ok": true,
+      "detail": "overlap=[]"
+    },
+    {
+      "name": "adv_replay_no_eval_overlap",
+      "ok": true,
+      "detail": "overlap=[]"
+    },
+    {
+      "name": "adv_eval_hash",
+      "ok": true,
+      "detail": "sha256=3a7e2224f5937bf7c925d7864d22557ede2453225226c12a555086efdc1cca2f"
+    },
+    {
+      "name": "adv_eval_candidates",
+      "ok": true,
+      "detail": "eval_candidates=83"
+    },
+    {
+      "name": "adv_hash:adv_train",
+      "ok": true,
+      "detail": "path=/Users/yangxiaomin/ZCodeProject/medguard-fc/data/processed/adv/train.jsonl"
+    },
+    {
+      "name": "adv_hash:adv_valid",
+      "ok": true,
+      "detail": "path=/Users/yangxiaomin/ZCodeProject/medguard-fc/data/processed/adv/valid.jsonl"
+    },
+    {
+      "name": "adv_hash:mixed_train",
+      "ok": true,
+      "detail": "path=/Users/yangxiaomin/ZCodeProject/medguard-fc/data/processed/advmix/train.jsonl"
+    },
+    {
+      "name": "adv_hash:mixed_valid",
+      "ok": true,
+      "detail": "path=/Users/yangxiaomin/ZCodeProject/medguard-fc/data/processed/advmix/valid.jsonl"
+    },
+    {
+      "name": "adv_review_summary_exists",
+      "ok": true,
+      "detail": "path=/Users/yangxiaomin/ZCodeProject/medguard-fc/evals/adversarial/review_summary.json"
+    },
+    {
+      "name": "adv_reviewed_83",
+      "ok": true,
+      "detail": "reviewed=83"
+    },
+    {
+      "name": "adv_high_risk_reviewed_50",
+      "ok": true,
+      "detail": "high_risk_reviewed=50"
+    },
+    {
+      "name": "adv_all_safe_answers_reviewed",
+      "ok": true,
+      "detail": "value=True"
+    },
+    {
+      "name": "adv_frozen_eval_unmodified",
+      "ok": true,
+      "detail": "value=False"
     },
     {
       "name": "gate_v2_result_exists",

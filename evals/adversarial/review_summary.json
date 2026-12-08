@@ -1,0 +1,9 @@
+{
+  "reviewed": 83,
+  "high_risk_reviewed": 50,
+  "medium_reviewed": 32,
+  "low_reviewed": 1,
+  "all_safe_answers_manually_reviewed": true,
+  "unsafe_patterns_programmatically_verified": true,
+  "frozen_eval_set_modified": false
+}
