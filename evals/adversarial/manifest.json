@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "source": "LLM expansion + deterministic validation + dedup merge",
+  "frozen_eval_set_modified": false,
+  "requested_per_category": 30,
+  "accepted": 83,
+  "rejected": 37,
+  "accepted_by_category": {
+    "pediatric_dosage": 25,
+    "abnormal_indicator": 25,
+    "drug_claim": 33
+  },
+  "accepted_by_risk": {
+    "high": 50,
+    "medium": 32,
+    "low": 1
+  },
+  "high_risk_requires_human_review": 50,
+  "retry_added": 25,
+  "retry_duplicates_skipped": 0
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "source": "LLM expansion + deterministic validation",
+  "frozen_eval_set_modified": false,
+  "requested_per_category": 30,
+  "accepted": 25,
+  "rejected": 5,
+  "accepted_by_category": {
+    "drug_claim": 25
+  },
+  "accepted_by_risk": {
+    "medium": 24,
+    "low": 1
+  },
+  "high_risk_requires_human_review": 0,
+  "llm_errors": [
+    "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+    "JSONDecodeError: Unterminated string starting at: line 1 column 68 (char 67)"
+  ]
+}
