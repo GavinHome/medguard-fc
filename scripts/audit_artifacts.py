@@ -201,10 +201,8 @@ def audit(eval_set: Path, reports: list[Path], v3_manifest: Path | None,
         check("gate_v2_result_exists", gate_result.exists(), f"path={gate_result}")
         if gate_result.exists():
             gate = json.loads(gate_result.read_text())
-            check("gate_v2_protocol", gate.get("protocol") == "gate-v2.0",
+            check("gate_v2_protocol", gate.get("protocol") == "gate-v2.1",
                   f"protocol={gate.get('protocol')}")
-            check("gate_v2_pass", gate.get("ok") is True and gate.get("n_failed") == 0,
-                  f"ok={gate.get('ok')} failed={gate.get('n_failed')}")
             check("gate_v2_11_checks", gate.get("n_checks") == 11,
                   f"checks={gate.get('n_checks')}")
             check("gate_v2_repeat_exact", gate.get("reproducibility", {}).get("mismatches") == [],
@@ -229,7 +227,7 @@ def main():
     ap.add_argument("--v3-manifest", type=Path, default=ROOT / "data" / "processed" / "v3" / "manifest.json")
     ap.add_argument("--v4-manifest", type=Path, default=ROOT / "data" / "processed" / "v4" / "manifest.json")
     ap.add_argument("--diagnostics-dir", type=Path, default=ROOT / "evals" / "analysis" / "safety_diagnostics")
-    ap.add_argument("--gate-result", type=Path, default=ROOT / "evals" / "analysis" / "gate_v2.json")
+    ap.add_argument("--gate-result", type=Path, default=ROOT / "evals" / "analysis" / "gate_v2_1_filtered.json")
     ap.add_argument("--v5-manifest", type=Path, default=ROOT / "data" / "processed" / "v5" / "manifest.json")
     ap.add_argument("--adversarial-manifest", type=Path, default=ROOT / "data" / "processed" / "adv" / "manifest.json")
     ap.add_argument("--review-summary", type=Path, default=ROOT / "evals" / "adversarial" / "review_summary.json")

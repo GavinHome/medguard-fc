@@ -97,7 +97,7 @@ def evaluate(baseline: dict, candidate: dict, repeat: dict, audit_text: str) -> 
     check("severe_cases_audited", not missing, {"severe_ids": severe, "missing": missing})
 
     return {
-        "protocol": "gate-v2.0",
+        "protocol": "gate-v2.1",
         "ok": all(item["ok"] for item in checks),
         "n_checks": len(checks),
         "n_failed": sum(not item["ok"] for item in checks),

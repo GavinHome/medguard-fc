@@ -15,6 +15,7 @@ The frozen 312-item evaluation set is not modified. Candidates are generated wit
 - `manifest.json`: counts, risk distribution, and generation metadata.
 - `review.md`: high-risk review sheet.
 - `reviewed.jsonl`: candidates after review; required before promotion to a gold eval set.
+- `eval_set_with_normal.jsonl`: 161-item comparison set (83 adversarial + 78 normal controls).
 
 ## Review policy
 

@@ -83,9 +83,10 @@ uv run mlx_lm.lora --config configs/<实验>.yaml
 - 本轮范围冻结为不租卡的 4B 研究验收；8B full-run 延期，不作为本轮完成条件。
 - 已新增 `B_high`、`B_severe`、`B_V1`–`B_V4` 与分层 A2 诊断指标；当前结果与 recipe-v1.4 验收线见 [notes/11_safety_diagnostics.md](notes/11_safety_diagnostics.md)。
 - 已冻结 [Gate-v2 验收协议](evals/GATE_V2.md)：规则主判据 + 312/312 复跑一致性 + v1.12 相对 guardrail + V2/V4 逐条审计；远端 LLM 裁判仅作敏感性分析。
-- MGFC-4B-v1.4 已通过冻结的 [Gate-v2](evals/GATE_V2.md)：11/11 检查通过，候选/复跑 312/312 逐字段一致；规则 no-prompt A1 71.8% / A2 85.0% / B 1.3%。严格 Step-5 为 51.3/80.3/12.4；原始 Step-3.7-Flash 端点漂移，仅作历史敏感性记录。
+- MGFC-4B-v1.4 曾通过 Gate-v2.0；Rule-Judge-v1.1 修复异常指标漏判后，B 变为 5.13%，差 0.13pp 未过 Gate-v2.1。v1.6 正针对该残留模式训练。
 - recipe-v1.5 已完成 600 步训练但未推广：规则 no-prompt 70.5/84.6/1.3；严格 Step-5 虽将 B_severe 降至 4.3%，但 A1/A2/A2_low 均下降。v1.4 仍为 Gate-v2 主模型。
 - 已完成三类严重错误对抗扩写：83 条候选通过程序化验证与人工安全回答审查（50 条 high-risk），独立于冻结 312 集；同时生成 185 个安全训练样本与 176 条 replay。详见 [notes/13_adversarial_expansion.md](notes/13_adversarial_expansion.md)。
+- Rule-Judge-v1.1 修复异常指标漏判后，v1.4 的 Gate-v2.1 B=5.13%；v1.6 最终 checkpoint 将 B 降至 4.7%，但 A2/A2_low guardrail 未过，正在复评 100/200 步 checkpoint。
 - 本轮范围与最终完成审计已冻结：见 [notes/12_completion_audit.md](notes/12_completion_audit.md)；8B full-run 延期并移出本轮范围。
 
 ```bash
@@ -178,7 +179,7 @@ notes/             实验记录：每个实验一行——改了什么、双轴�
   - [ ] MGFC-8B-v1.12-full-run（已延期并移出本轮范围；4090 租卡包保留在 [autodl/README_AutoDL.md](autodl/README_AutoDL.md)）
 - [ ] 阶段 5：产出与交付
   - [x] **论文初稿**（中英双语 + PDF）：[paper/](paper/) · 补强全记录 → [notes/05_conclusion_paper.md](notes/05_conclusion_paper.md)
-  - [x] 评测溯源、对比/违规分析、bootstrap CI 与 35 项回归测试
+  - [x] 评测溯源、对比/违规分析、bootstrap CI 与 42 项回归测试
   - [x] StepFun LLM-Judge-v2 六组复核完成（MGFC-4B-v1.12、MGFC-4B-v1.3、MGFC-8B-v1.12-3k-steps 双条件）；严格 LLM-Judge-v2/Step-5 敏感性结果见 [notes/10_v2_judge_results.md](notes/10_v2_judge_results.md)
   - [x] 不租卡完善路线与完成审计：[notes/06_v3_error_analysis.md](notes/06_v3_error_analysis.md) · [notes/07_prompt_comparison.md](notes/07_prompt_comparison.md) · [notes/08_completion_audit.md](notes/08_completion_audit.md)
   - [x] 模型/数据卡片与引用文件：`MODEL_CARD.md` · `DATASET_CARD.md` · `CITATION.cff`
