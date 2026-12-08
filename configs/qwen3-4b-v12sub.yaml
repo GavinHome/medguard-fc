@@ -1,6 +1,6 @@
-# 阶段3扩展: 4B × v12分层子集(4300轨迹, v2占32%) — 验证v2定向数据有效性
-# 对照: 4B基线(51.4/33.2/22.4) 与 4B-v1微调(67.9/73.0/16.3)
-# 若A1回升+B继续降 → v2配方有效; 预计 ~32h
+# 阶段3扩展: MGFC-4B-v1.12 (recipe-v1.12-subset, 4300轨迹, recipe-v1.2 占 32%) — 验证recipe-v1.2定向数据有效性
+# 对照: 4B基线(51.4/33.2/22.4) 与 MGFC-4B-v1.0微调(67.9/73.0/16.3)
+# 若A1回升+B继续降 → recipe-v1.2配方有效; 预计 ~32h
 model: mlx-community/Qwen3-4B-4bit
 train: true
 data: data/processed/v12sub

@@ -1,0 +1,22 @@
+# MGFC-4B-v1.5 (recipe-v1.5-patch): all-risk safe-process patch + 50% recipe-v1.12 replay
+# warm start 自 MGFC-4B-v1.4 merged; 目标为降低残留 V1/V2/V4，同时保持 A2_low
+model: models/qwen3-4b-v4-merged
+train: true
+data: data/processed/v5mix
+mask_prompt: true
+max_seq_length: 2560
+batch_size: 1
+iters: 600
+learning_rate: 1.0e-5
+grad_checkpoint: true
+steps_per_report: 50
+steps_per_eval: 200
+save_every: 200
+clear_cache_threshold: 512
+seed: 42
+adapter_path: models/qwen3-4b-v5
+lora_parameters:
+  rank: 32
+  alpha: 64
+  dropout: 0.0
+  scale: 10.0

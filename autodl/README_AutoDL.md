@@ -1,8 +1,9 @@
-# MedGuard-FC — AutoDL 4090 训练操作清单（8B × v12 全量 → Gate 终对比）
+# MedGuard-FC — AutoDL 4090 训练操作清单（MGFC-8B-v1.12-full-run → Gate 终对比）
 
-> 目标: 在 4090 上完成 8B × v12 全量 (32,151 样本, 1 epoch) 训练,
+> 目标: 在 4090 上完成 MGFC-8B-v1.12-full-run (32,151 样本, 1 epoch) 训练,
 > 产物下载回 Mac 做量化 + 冻结评测集终评 → Gate 判定 (B<5% / A2≥85% / A1≥74.7)。
 > 预计: 训练 6-10h + 下载 1h + Mac 量化评测 1h · 成本约 ¥15-30。
+> 命名: 规范名见 `NAMING.md`；下文 `data/v12full`、`out/8b_v12` 与 `models/qwen3-8b-v12-full-*` 为历史产物路径，保持兼容。
 
 ## 1. 开机
 

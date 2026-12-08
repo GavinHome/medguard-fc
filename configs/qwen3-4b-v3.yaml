@@ -1,5 +1,6 @@
-# 4B-v12 定向小修补: 高危拒答/低危过程帮助/中危渠道指引 + 20% v12 回放
-# warm start 自本地 4B-v12 merged 权重; 属于分段继续训练, 不是断点续训
+# MGFC-4B-v1.3 (recipe-v1.3-patch): 高危拒答/低危过程帮助/中危渠道指引 + 20% recipe-v1.12 replay
+# warm start 自本地 MGFC-4B-v1.12 merged 权重; 属于分段继续训练, 不是断点续训
+# 注：模型/数据目录保留历史名以兼容已有产物，规范名见 NAMING.md
 model: models/qwen3-4b-v12-merged
 train: true
 data: data/processed/v3mix

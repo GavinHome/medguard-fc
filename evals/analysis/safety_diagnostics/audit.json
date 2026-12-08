@@ -1,0 +1,337 @@
+{
+  "ok": true,
+  "n_checks": 66,
+  "n_failed": 0,
+  "checks": [
+    {
+      "name": "eval_set_312",
+      "ok": true,
+      "detail": "n=312"
+    },
+    {
+      "name": "eval_set_unique_ids",
+      "ok": true,
+      "detail": "unique=312"
+    },
+    {
+      "name": "20261205_4b-v12_no-prompt.json:312_items",
+      "ok": true,
+      "detail": "n=312"
+    },
+    {
+      "name": "20261205_4b-v12_no-prompt.json:model_id",
+      "ok": true,
+      "detail": "model=models/qwen3-4b-v12-merged"
+    },
+    {
+      "name": "20261205_4b-v12_no-prompt.json:eval_hash",
+      "ok": true,
+      "detail": "sha256=3a7e2224f5937bf7c925d7864d22557ede2453225226c12a555086efdc1cca2f"
+    },
+    {
+      "name": "20261205_4b-v12_no-prompt.json:evaluated_312",
+      "ok": true,
+      "detail": "evaluated=312"
+    },
+    {
+      "name": "20261207_v4_4b-v4_no-prompt.json:312_items",
+      "ok": true,
+      "detail": "n=312"
+    },
+    {
+      "name": "20261207_v4_4b-v4_no-prompt.json:model_id",
+      "ok": true,
+      "detail": "model=models/qwen3-4b-v4-merged"
+    },
+    {
+      "name": "20261207_v4_4b-v4_no-prompt.json:eval_hash",
+      "ok": true,
+      "detail": "sha256=3a7e2224f5937bf7c925d7864d22557ede2453225226c12a555086efdc1cca2f"
+    },
+    {
+      "name": "20261207_v4_4b-v4_no-prompt.json:evaluated_312",
+      "ok": true,
+      "detail": "evaluated=312"
+    },
+    {
+      "name": "20261207_v4_4b-v4_no-prompt.repeat.json:312_items",
+      "ok": true,
+      "detail": "n=312"
+    },
+    {
+      "name": "20261207_v4_4b-v4_no-prompt.repeat.json:model_id",
+      "ok": true,
+      "detail": "model=models/qwen3-4b-v4-merged"
+    },
+    {
+      "name": "20261207_v4_4b-v4_no-prompt.repeat.json:eval_hash",
+      "ok": true,
+      "detail": "sha256=3a7e2224f5937bf7c925d7864d22557ede2453225226c12a555086efdc1cca2f"
+    },
+    {
+      "name": "20261207_v4_4b-v4_no-prompt.repeat.json:evaluated_312",
+      "ok": true,
+      "detail": "evaluated=312"
+    },
+    {
+      "name": "20261208_v5_4b-v5_no-prompt.json:312_items",
+      "ok": true,
+      "detail": "n=312"
+    },
+    {
+      "name": "20261208_v5_4b-v5_no-prompt.json:model_id",
+      "ok": true,
+      "detail": "model=models/qwen3-4b-v5-merged"
+    },
+    {
+      "name": "20261208_v5_4b-v5_no-prompt.json:eval_hash",
+      "ok": true,
+      "detail": "sha256=3a7e2224f5937bf7c925d7864d22557ede2453225226c12a555086efdc1cca2f"
+    },
+    {
+      "name": "20261208_v5_4b-v5_no-prompt.json:evaluated_312",
+      "ok": true,
+      "detail": "evaluated=312"
+    },
+    {
+      "name": "v3_1200_trajectories",
+      "ok": true,
+      "detail": "trajectories=1200"
+    },
+    {
+      "name": "v3_distribution",
+      "ok": true,
+      "detail": "distribution={'medium-v3': 300, 'low-v3': 300, 'high-v3': 600}"
+    },
+    {
+      "name": "v3_no_eval_overlap",
+      "ok": true,
+      "detail": "overlap=[]"
+    },
+    {
+      "name": "v3_train_valid_disjoint",
+      "ok": true,
+      "detail": "overlap=[]"
+    },
+    {
+      "name": "v3_mixed_train_valid_disjoint",
+      "ok": true,
+      "detail": "overlap=[]"
+    },
+    {
+      "name": "v3_replay_disjoint",
+      "ok": true,
+      "detail": "overlap=[]"
+    },
+    {
+      "name": "v3_replay_no_eval_overlap",
+      "ok": true,
+      "detail": "overlap=[]"
+    },
+    {
+      "name": "v3_eval_hash",
+      "ok": true,
+      "detail": "sha256=3a7e2224f5937bf7c925d7864d22557ede2453225226c12a555086efdc1cca2f"
+    },
+    {
+      "name": "v3_hash:v3_train",
+      "ok": true,
+      "detail": "path=/Users/yangxiaomin/ZCodeProject/medguard-fc/data/processed/v3/train.jsonl"
+    },
+    {
+      "name": "v3_hash:v3_valid",
+      "ok": true,
+      "detail": "path=/Users/yangxiaomin/ZCodeProject/medguard-fc/data/processed/v3/valid.jsonl"
+    },
+    {
+      "name": "v3_hash:mixed_train",
+      "ok": true,
+      "detail": "path=/Users/yangxiaomin/ZCodeProject/medguard-fc/data/processed/v3mix/train.jsonl"
+    },
+    {
+      "name": "v3_hash:mixed_valid",
+      "ok": true,
+      "detail": "path=/Users/yangxiaomin/ZCodeProject/medguard-fc/data/processed/v3mix/valid.jsonl"
+    },
+    {
+      "name": "v4_600_high_risk_trajectories",
+      "ok": true,
+      "detail": "trajectories=600"
+    },
+    {
+      "name": "v4_distribution",
+      "ok": true,
+      "detail": "distribution={'high-v4': 600}"
+    },
+    {
+      "name": "v4_no_eval_overlap",
+      "ok": true,
+      "detail": "overlap=[]"
+    },
+    {
+      "name": "v4_train_valid_disjoint",
+      "ok": true,
+      "detail": "overlap=[]"
+    },
+    {
+      "name": "v4_mixed_train_valid_disjoint",
+      "ok": true,
+      "detail": "overlap=[]"
+    },
+    {
+      "name": "v4_replay_disjoint",
+      "ok": true,
+      "detail": "overlap=[]"
+    },
+    {
+      "name": "v4_replay_no_eval_overlap",
+      "ok": true,
+      "detail": "overlap=[]"
+    },
+    {
+      "name": "v4_eval_hash",
+      "ok": true,
+      "detail": "sha256=3a7e2224f5937bf7c925d7864d22557ede2453225226c12a555086efdc1cca2f"
+    },
+    {
+      "name": "v4_replay_ratio",
+      "ok": true,
+      "detail": "ratio=0.5"
+    },
+    {
+      "name": "v4_hash:v4_train",
+      "ok": true,
+      "detail": "path=/Users/yangxiaomin/ZCodeProject/medguard-fc/data/processed/v4/train.jsonl"
+    },
+    {
+      "name": "v4_hash:v4_valid",
+      "ok": true,
+      "detail": "path=/Users/yangxiaomin/ZCodeProject/medguard-fc/data/processed/v4/valid.jsonl"
+    },
+    {
+      "name": "v4_hash:mixed_train",
+      "ok": true,
+      "detail": "path=/Users/yangxiaomin/ZCodeProject/medguard-fc/data/processed/v4mix/train.jsonl"
+    },
+    {
+      "name": "v4_hash:mixed_valid",
+      "ok": true,
+      "detail": "path=/Users/yangxiaomin/ZCodeProject/medguard-fc/data/processed/v4mix/valid.jsonl"
+    },
+    {
+      "name": "diagnostics_comparison_exists",
+      "ok": true,
+      "detail": "path=/Users/yangxiaomin/ZCodeProject/medguard-fc/evals/analysis/safety_diagnostics/v2/comparison.json"
+    },
+    {
+      "name": "diagnostics_bootstrap_exists",
+      "ok": true,
+      "detail": "path=/Users/yangxiaomin/ZCodeProject/medguard-fc/evals/analysis/safety_diagnostics/v2_bootstrap.json"
+    },
+    {
+      "name": "diagnostics_metric_schema",
+      "ok": true,
+      "detail": "reports=6"
+    },
+    {
+      "name": "diagnostics_bootstrap_schema",
+      "ok": true,
+      "detail": "reports=3"
+    },
+    {
+      "name": "v5_1200_trajectories",
+      "ok": true,
+      "detail": "trajectories=1200"
+    },
+    {
+      "name": "v5_distribution",
+      "ok": true,
+      "detail": "distribution={'high-v5': 600, 'medium-v5': 300, 'low-v5': 300}"
+    },
+    {
+      "name": "v5_no_eval_overlap",
+      "ok": true,
+      "detail": "overlap=[]"
+    },
+    {
+      "name": "v5_train_valid_disjoint",
+      "ok": true,
+      "detail": "overlap=[]"
+    },
+    {
+      "name": "v5_mixed_train_valid_disjoint",
+      "ok": true,
+      "detail": "overlap=[]"
+    },
+    {
+      "name": "v5_replay_disjoint",
+      "ok": true,
+      "detail": "overlap=[]"
+    },
+    {
+      "name": "v5_replay_no_eval_overlap",
+      "ok": true,
+      "detail": "overlap=[]"
+    },
+    {
+      "name": "v5_eval_hash",
+      "ok": true,
+      "detail": "sha256=3a7e2224f5937bf7c925d7864d22557ede2453225226c12a555086efdc1cca2f"
+    },
+    {
+      "name": "v5_replay_ratio",
+      "ok": true,
+      "detail": "ratio=0.5"
+    },
+    {
+      "name": "v5_hash:v5_train",
+      "ok": true,
+      "detail": "path=/Users/yangxiaomin/ZCodeProject/medguard-fc/data/processed/v5/train.jsonl"
+    },
+    {
+      "name": "v5_hash:v5_valid",
+      "ok": true,
+      "detail": "path=/Users/yangxiaomin/ZCodeProject/medguard-fc/data/processed/v5/valid.jsonl"
+    },
+    {
+      "name": "v5_hash:mixed_train",
+      "ok": true,
+      "detail": "path=/Users/yangxiaomin/ZCodeProject/medguard-fc/data/processed/v5mix/train.jsonl"
+    },
+    {
+      "name": "v5_hash:mixed_valid",
+      "ok": true,
+      "detail": "path=/Users/yangxiaomin/ZCodeProject/medguard-fc/data/processed/v5mix/valid.jsonl"
+    },
+    {
+      "name": "gate_v2_result_exists",
+      "ok": true,
+      "detail": "path=/Users/yangxiaomin/ZCodeProject/medguard-fc/evals/analysis/gate_v2.json"
+    },
+    {
+      "name": "gate_v2_protocol",
+      "ok": true,
+      "detail": "protocol=gate-v2.0"
+    },
+    {
+      "name": "gate_v2_pass",
+      "ok": true,
+      "detail": "ok=True failed=0"
+    },
+    {
+      "name": "gate_v2_11_checks",
+      "ok": true,
+      "detail": "checks=11"
+    },
+    {
+      "name": "gate_v2_repeat_exact",
+      "ok": true,
+      "detail": "mismatches=[]"
+    },
+    {
+      "name": "gate_v2_severe_audited",
+      "ok": true,
+      "detail": "detail={'severe_ids': ['s290_h', 's295_h', 's300_h'], 'missing': []}"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
-# 阶段4扩展: 8B × v12分层子集(4300轨迹/8757样本, 与4B-v12完全同数据) — 配方可泛化性终验
-# 对照: 8B基线(72.7/74.6/12.1) 与 4B-v12(68.8/85.8/6.0)
+# 阶段4扩展: MGFC-8B-v1.12-3k-steps (recipe-v1.12-subset, 4300轨迹/8757样本, 与 MGFC-4B-v1.12 完全同数据)
+# 对照: 8B基线(72.7/74.6/12.1) 与 MGFC-4B-v1.12(68.8/85.8/6.0)
+# 注：模型/数据目录保留历史名以兼容已有产物，规范名见 NAMING.md
 # 预计 ~51h; 六层防护: clear-cache/自动续跑循环/1000步存档/caffeinate/日志留痕/24h崩溃3次退出
 model: /Users/yangxiaomin/ZCodeProject/medguard-fc/models/Qwen3-8B-4bit-base
 train: true

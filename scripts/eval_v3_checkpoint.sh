@@ -1,5 +1,6 @@
 #!/bin/zsh
-# Fuse and evaluate one saved 4B-v3 checkpoint against the frozen eval set.
+# Fuse and evaluate one saved MGFC-4B-v1.3 checkpoint against the frozen eval set.
+# Legacy checkpoint/result paths are retained for provenance; see NAMING.md.
 # Usage: ./scripts/eval_v3_checkpoint.sh <step> <run-tag> [--safety-prompt]
 set -euo pipefail
 cd "$(dirname "$0")/.."

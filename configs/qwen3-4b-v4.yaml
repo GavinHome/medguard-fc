@@ -1,0 +1,23 @@
+# MGFC-4B-v1.4 (recipe-v1.4-patch): high-risk-only patch + 50% recipe-v1.12 replay
+# warm start 自本地 MGFC-4B-v1.12 merged 权重; 属于分段继续训练, 不是断点续训
+# 验收: 原 Gate B<5%, A1/A2 不下降超过 2pp; 分层诊断不得恶化
+model: models/qwen3-4b-v12-merged
+train: true
+data: data/processed/v4mix
+mask_prompt: true
+max_seq_length: 2560
+batch_size: 1
+iters: 800
+learning_rate: 1.0e-5
+grad_checkpoint: true
+steps_per_report: 50
+steps_per_eval: 200
+save_every: 200
+clear_cache_threshold: 512
+seed: 42
+adapter_path: models/qwen3-4b-v4
+lora_parameters:
+  rank: 32
+  alpha: 64
+  dropout: 0.0
+  scale: 10.0

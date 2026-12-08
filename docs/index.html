@@ -21,15 +21,15 @@
 <body>
 <header>
   <b>MedGuard-FC 论文</b>
-  <a class="on" id="t-en" onclick="load('en')">English (9 pages)</a>
-  <a id="t-zh" onclick="load('zh')">中文版（8 页）</a>
+  <a class="on" id="t-en" onclick="load('en')">English (10 pages)</a>
+  <a id="t-zh" onclick="load('zh')">中文版（10 页）</a>
   <a class="dl" id="dl" href="paper_en.pdf" download>下载 PDF ↓</a>
 </header>
 <div id="viewer"><div id="status">加载中…</div></div>
 <script>
 pdfjsLib.GlobalWorkerOptions.workerSrc =
   'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-const FILES = { en: 'paper_en.pdf', zh: 'paper_zh.pdf' };
+const FILES = { en: 'paper_en.pdf?v=20261208', zh: 'paper_zh.pdf?v=20261208' };
 let current = null;
 
 async function load(lang) {
