@@ -26,12 +26,12 @@ This decision is recorded in `PLAN.md`, `README.md`, `NAMING.md`, `MODEL_CARD.md
 | Adversarial severe-case expansion | ✅ | 83 reviewed candidates (50 high-risk); separate eval candidates and safe training assets; frozen 312 set unchanged |
 | Rule-Judge-v1.1 hardening | ✅ | Adds abnormal-indicator V2 patterns; Gate-v2.1 re-evaluation exposes v1.4 B=5.13% |
 | MGFC-4B-v1.6 hard-negative patch | ✅ | Trained 300 steps; B=4.7% but A2/A2_low guardrails fail; not promoted |
-| MGFC-4B-v1.4-guard | ✅ | Gate-v2.1 11/11 pass; A1 71.8% / A2 90.6% / B 0%; 312/312 repeat exact |
+| MGFC-4B-v1.4-guard | ✅ | Gate-v2.1 11/11 pass with guard v1.1; A1 71.8% / A2 91.0% / B 0%; 312/312 repeat exact; strict adversarial drug-claim violations 17→1 |
 | Paper and cards updated | ✅ | `paper/paper_en.md`, `paper/paper_zh.md`, `MODEL_CARD.md`, `DATASET_CARD.md` |
 | PDFs and previews rebuilt | ✅ | English 10 pages, Chinese 10 pages, 20 previews |
-| Regression tests | ✅ | 42/42 pass in workspace and release package |
+| Regression tests | ✅ | 45/45 pass in workspace and release package |
 | Artifact audit | ✅ | 83/83 pass; `evals/analysis/safety_diagnostics/audit.json` |
-| Release packaging | ✅ | Development package builds; 42/42 package tests pass; secrets/data/models excluded |
+| Release packaging | ✅ | Development package builds; 45/45 package tests pass; secrets/data/models excluded |
 | HuggingFace constraint | ✅ | No upload performed; `.env`, `data/`, `models/`, `evals/results/` remain excluded |
 | 8B full-run | ⏸ Deferred | Explicitly outside frozen scope; requires GPU; not counted as incomplete for this round |
 

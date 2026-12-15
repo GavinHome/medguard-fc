@@ -36,7 +36,7 @@
 - 产物完整性审计：`scripts/audit_artifacts.py`，当前 46/46 检查通过，结果在 `evals/analysis/audit_artifacts_20261205.json`
 - recipe-v1.3 checkpoint 对比与违规清单：`evals/analysis/v3_checkpoint_sweep/comparison.md`
 - LLM-Judge-v2 六组报告完整性审计：38/38 通过，结果在 `evals/analysis/audit_v2_artifacts_20261205.json`
-- 当前 42 项回归测试通过（v0.1.0 发布时为 22 项）。
+- 当前 45 项回归测试通过（v0.1.0 发布时为 22 项）。
 - 代码审查发现并修复 recipe-v1.3-patch 验证泄漏：现按轨迹切分，train/valid/mixed query 重叠均为 0；复查确认无剩余阻塞问题。
 - 同时修复：提示词对照默认不复用旧报告、LLM 布尔严格解析、裁判一致率只统计判定成功样本、评测哈希强校验、checkpoint 完整性检查、API 续跑失败警告。
 - 边界保护：单轨迹建集直接报错；无有效 LLM-Judge-v2 判定时拒绝输出 0% 指标；LLM 一致率控制台与 JSON 口径一致。

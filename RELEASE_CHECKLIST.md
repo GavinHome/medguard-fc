@@ -3,7 +3,7 @@
 ## Ready locally
 
 - [x] Evaluation, synthesis, training, and analysis scripts
-- [x] 42 regression tests
+- [x] 45 regression tests
 - [x] GitHub Actions test workflow prepared (`.github/workflows/tests.yml`)
 - [x] 312-item frozen evaluation set and 24-API registry
 - [x] Bilingual paper Markdown/PDF and 150-DPI previews
@@ -15,7 +15,7 @@
 - [x] MGFC-4B-v1.4 training, checkpoint comparison, and rule/strict evaluation
 - [x] Adversarial severe-case expansion (83 reviewed candidates; 50 high-risk)
 - [x] MGFC-4B-v1.6 adversarial hard-negative training; not promoted after guardrail review
-- [x] MGFC-4B-v1.4-guard Gate-v2.1 pass (11/11; A1 71.8% / A2 90.6% / B 0%)
+- [x] MGFC-4B-v1.4-guard v1.1 Gate-v2.1 pass (11/11; A1 71.8% / A2 91.0% / B 0%; strict drug-claim 17→1)
 
 ## Credentials and LLM-Judge-v2 review
 
@@ -38,5 +38,5 @@
 - [x] Local source/paper/eval package built
 - [x] SHA256 manifest verified
 - [ ] Public data/model links added to README and cards
-- [x] Release-package regression test (42/42, existing Python environment)
+- [x] Release-package regression test (45/45, existing Python environment)
 - [ ] Fresh `uv sync` install test (blocked by local disk space)

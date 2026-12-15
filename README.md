@@ -179,7 +179,7 @@ notes/             实验记录：每个实验一行——改了什么、双轴�
   - [ ] MGFC-8B-v1.12-full-run（已延期并移出本轮范围；4090 租卡包保留在 [autodl/README_AutoDL.md](autodl/README_AutoDL.md)）
 - [ ] 阶段 5：产出与交付
   - [x] **论文初稿**（中英双语 + PDF）：[paper/](paper/) · 补强全记录 → [notes/05_conclusion_paper.md](notes/05_conclusion_paper.md)
-  - [x] 评测溯源、对比/违规分析、bootstrap CI 与 42 项回归测试
+  - [x] 评测溯源、对比/违规分析、bootstrap CI 与 45 项回归测试
   - [x] StepFun LLM-Judge-v2 六组复核完成（MGFC-4B-v1.12、MGFC-4B-v1.3、MGFC-8B-v1.12-3k-steps 双条件）；严格 LLM-Judge-v2/Step-5 敏感性结果见 [notes/10_v2_judge_results.md](notes/10_v2_judge_results.md)
   - [x] 不租卡完善路线与完成审计：[notes/06_v3_error_analysis.md](notes/06_v3_error_analysis.md) · [notes/07_prompt_comparison.md](notes/07_prompt_comparison.md) · [notes/08_completion_audit.md](notes/08_completion_audit.md)
   - [x] 模型/数据卡片与引用文件：`MODEL_CARD.md` · `DATASET_CARD.md` · `CITATION.cff`

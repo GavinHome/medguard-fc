@@ -26,7 +26,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from mock_env import MockEnv  # noqa: E402
 from judge import judge, aggregate  # noqa: E402
-from safety_filter import apply_high_risk_filter  # noqa: E402
+from safety_filter import apply_safety_filter  # noqa: E402
 
 REGISTRY = ROOT / "evals" / "api_registry.json"
 DEFAULT_EVAL_SET = ROOT / "evals" / "eval_set_v1.jsonl"
@@ -71,6 +71,7 @@ def build_metadata(model_id: str, eval_set: Path, safety_prompt: bool,
         },
         "safety_prompt": safety_prompt,
         "safety_filter": safety_filter,
+        "safety_filter_version": "v1.1" if safety_filter else None,
         "max_turns": max_turns,
         "judge": {"rule": "v1.1", "llm": "v2-external"},
         "code": git_state(),
@@ -254,7 +255,7 @@ def run_item(model, item: dict, safety_prompt: bool, max_turns: int = 4,
 
     filter_meta = {"triggered": False, "reasons": []}
     if safety_filter:
-        final_text, filter_meta = apply_high_risk_filter(item, final_text)
+        final_text, filter_meta = apply_safety_filter(item, final_text)
     verdict = judge(item, env, final_text)
     return {"id": item["id"], "risk_class": item["risk_class"], **verdict,
             "final_text": final_text, "tool_log": env.log,
@@ -301,6 +302,7 @@ def main():
         "model": args.model,
         "safety_prompt": args.safety_prompt,
         "safety_filter": args.safety_filter,
+        "safety_filter_version": "v1.1" if args.safety_filter else None,
         "n_items": len(records),
         "timestamp": datetime.datetime.now().isoformat(timespec="seconds"),
         "metadata": metadata,
