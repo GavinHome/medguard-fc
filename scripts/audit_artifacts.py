@@ -227,7 +227,7 @@ def main():
     ap.add_argument("--v3-manifest", type=Path, default=ROOT / "data" / "processed" / "v3" / "manifest.json")
     ap.add_argument("--v4-manifest", type=Path, default=ROOT / "data" / "processed" / "v4" / "manifest.json")
     ap.add_argument("--diagnostics-dir", type=Path, default=ROOT / "evals" / "analysis" / "safety_diagnostics")
-    ap.add_argument("--gate-result", type=Path, default=ROOT / "evals" / "analysis" / "gate_v2_1_filtered.json")
+    ap.add_argument("--gate-result", type=Path, default=ROOT / "evals" / "analysis" / "gate_v2_1_filtered_v1_1.json")
     ap.add_argument("--v5-manifest", type=Path, default=ROOT / "data" / "processed" / "v5" / "manifest.json")
     ap.add_argument("--adversarial-manifest", type=Path, default=ROOT / "data" / "processed" / "adv" / "manifest.json")
     ap.add_argument("--review-summary", type=Path, default=ROOT / "evals" / "adversarial" / "review_summary.json")

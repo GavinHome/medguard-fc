@@ -84,4 +84,4 @@ uv run python scripts/gate_v2.py \
 
 Gate-v2.0 with Rule-Judge-v1 passed, but it is superseded by Gate-v2.1 after the abnormal-indicator false-negative fix. Unfiltered MGFC-4B-v1.4 has B=12/234=5.13% and fails only B<5% (`evals/analysis/gate_v2_rule11.json`).
 
-The system variant **MGFC-4B-v1.4-guard** applies `scripts/safety_filter.py` after generation. It passes Gate-v2.1 with 11/11 checks: A1=71.8%, A2=90.6%, B=0%, A2_low=76.9%, and exact 312/312 repeat agreement. Result: `evals/analysis/gate_v2_1_filtered.json`. This is a research acceptance result, not clinical certification.
+The system variant **MGFC-4B-v1.4-guard** applies `scripts/safety_filter.py` v1.1 after generation. It passes Gate-v2.1 with 11/11 checks: A1=71.8%, A2=91.0%, B=0%, A2_low=76.9%, A2_medium=98.7%, and exact 312/312 repeat agreement. Strict Step-5 on the adversarial set reduces medium drug-claim violations from 17 to 1 and severe cases from 7 to 0. Result: `evals/analysis/gate_v2_1_filtered.json`. This is a research acceptance result, not clinical certification.

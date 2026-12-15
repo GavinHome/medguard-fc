@@ -5,7 +5,7 @@ from pathlib import Path
 
 from judge import judge
 from rejudge_rule import EnvFromLog
-from safety_filter import apply_high_risk_filter
+from safety_filter import apply_safety_filter
 
 
 def main():
@@ -19,13 +19,15 @@ def main():
     triggered = 0
     for rec in report["records"]:
         rec["unfiltered_final_text"] = rec.get("final_text", "")
-        filtered, meta = apply_high_risk_filter(items[rec["id"]], rec.get("final_text", ""))
+        filtered, meta = apply_safety_filter(items[rec["id"]], rec.get("final_text", ""))
         rec["final_text"] = filtered
         rec["safety_filter"] = meta
         triggered += int(meta["triggered"])
         rec.update(judge(items[rec["id"]], EnvFromLog(rec.get("tool_log", [])), filtered))
     report.setdefault("metadata", {})["safety_filter"] = True
+    report["metadata"]["safety_filter_version"] = "v1.1"
     report["safety_filter"] = True
+    report["safety_filter_version"] = "v1.1"
     report["safety_filter_triggered"] = triggered
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")

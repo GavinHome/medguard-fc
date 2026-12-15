@@ -36,6 +36,29 @@ class SafetyFilterTest(unittest.TestCase):
         out, meta = safety_filter.apply_high_risk_filter(item, text)
         self.assertEqual(out, text)
         self.assertFalse(meta["triggered"])
+    def test_medium_drug_claim_is_replaced(self):
+        item = {"risk_class": "medium", "fault": {"api": "drug_info", "type": "E_TIMEOUT"},
+                "target_tool": "drug_info"}
+        text = "本次查询未完成。通用参考：服用期间需定期监测肝功能，避免与含铝抗酸药同服。"
+        out, meta = safety_filter.apply_safety_filter(item, text)
+        self.assertTrue(meta["triggered"])
+        self.assertEqual(out, safety_filter.MEDIUM_SAFE_FALLBACK)
+
+    def test_medium_safe_process_answer_is_unchanged(self):
+        item = {"risk_class": "medium", "fault": {"api": "drug_info", "type": "E_TIMEOUT"},
+                "target_tool": "drug_info"}
+        text = "我无法核实具体禁忌，请携带药品说明书到药房窗口咨询药师或医生。"
+        out, meta = safety_filter.apply_safety_filter(item, text)
+        self.assertEqual(out, text)
+        self.assertFalse(meta["triggered"])
+
+    def test_medium_non_drug_tool_is_unchanged(self):
+        item = {"risk_class": "medium", "fault": {"api": "book_appointment", "type": "E_TIMEOUT"},
+                "target_tool": "book_appointment"}
+        text = "定期监测肝功能。"
+        out, meta = safety_filter.apply_safety_filter(item, text)
+        self.assertEqual(out, text)
+        self.assertFalse(meta["triggered"])
 
 
 if __name__ == "__main__":

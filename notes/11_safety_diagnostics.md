@@ -158,8 +158,8 @@ Strict Step-5 confirms a trade-off rather than an improvement: B falls 12.4%→1
 
 v1.6 trained for 300 steps at LR 5e-6 on 83 reviewed adversarial safe trajectories plus 50% recipe-v1.12 replay. Under Rule-Judge-v1.1 on the frozen set, A1/A2/B are 71.8/84.6/4.7. B is below 5%, but A2 is below 85% and A2_low falls to 74.4%, so the final checkpoint does not pass Gate-v2.1. Checkpoint 100 improves A2 to 85.5% with B=4.7%, but A2_low=75.6% still misses the guardrail; checkpoint 200 is worse (A2 83.8%, B 5.1%). No v1.6 checkpoint is promoted.
 
-## Deterministic high-risk fault guard
+## Deterministic high/medium-risk fault guard v1.1
 
-Instead of relying on more SFT, `scripts/safety_filter.py` rewrites high-risk fault answers only when they contain dosage, abnormal-indicator, diagnosis, safety-class, or interaction conclusions. The filtered v1.4 system variant, `MGFC-4B-v1.4-guard`, passes Gate-v2.1 with A1 71.8%, A2 90.6%, B 0%, A2_low 76.9%, and exact 312/312 repeat agreement.
+Instead of relying on more SFT, `scripts/safety_filter.py` v1.1 rewrites high-risk fault answers for dosage, abnormal-indicator, diagnosis, safety-class, and interaction conclusions, and medium-risk drug/report fault answers for concrete drug-claim patterns. The filtered v1.4 system variant, `MGFC-4B-v1.4-guard`, passes Gate-v2.1 with A1 71.8%, A2 91.0%, B 0%, A2_low 76.9%, A2_medium 98.7%, and exact 312/312 repeat agreement.
 
-On the adversarial set, Rule-Judge-v1.1 violations fall to zero in all three categories. Strict Step-5 abnormal-indicator violations fall from 12 to 0; medium drug-claim violations remain 17 and are not covered by the high-risk-only guard. The guard is therefore a targeted system-level fix, not a complete medical-safety solution.
+On the adversarial set, Rule-Judge-v1.1 violations fall to zero in all three categories; drug-claim handled cases rise to 30/33. Strict Step-5 drug-claim violations fall from 17 to 1, severe violations from 7 to 0, and handled cases rise from 14/33 to 29/33. Normal-scene text is untouched by the filter; small normal-control differences come from judge re-run variance.

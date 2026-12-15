@@ -396,7 +396,7 @@
     {
       "name": "gate_v2_result_exists",
       "ok": true,
-      "detail": "path=/Users/yangxiaomin/ZCodeProject/medguard-fc/evals/analysis/gate_v2_1_filtered.json"
+      "detail": "path=/Users/yangxiaomin/ZCodeProject/medguard-fc/evals/analysis/gate_v2_1_filtered_v1_1.json"
     },
     {
       "name": "gate_v2_protocol",

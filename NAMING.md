@@ -30,7 +30,7 @@ MedGuard-FC-Qwen3-<scale>-v<major>.<minor>[-<training-budget>][-step<N>]
 | Completed; directional scale comparison | `MGFC-8B-v1.12-3k-steps` | `MedGuard-FC-Qwen3-8B-v1.12-3k-steps` | `8B-v12@3k`, `8B-v12-3k` | `models/qwen3-8b-v12-3k-merged` |
 | Completed; targeted patch / negative rule-judge ablation | `MGFC-4B-v1.3` | `MedGuard-FC-Qwen3-4B-v1.3` | `4B-v3` | `models/qwen3-4b-v3-merged` |
 | Gate-v2.0 accepted; fails Gate-v2.1 B threshold | `MGFC-4B-v1.4` | `MedGuard-FC-Qwen3-4B-v1.4` | none | `models/qwen3-4b-v4-merged` |
-| Gate-v2.1 accepted system variant | `MGFC-4B-v1.4-guard` | `MedGuard-FC-Qwen3-4B-v1.4 + high-risk fault guard` | none | v1.4 + `scripts/safety_filter.py` |
+| Gate-v2.1 accepted system variant | `MGFC-4B-v1.4-guard` | `MedGuard-FC-Qwen3-4B-v1.4 + high/medium-risk fault guard v1.1` | none | v1.4 + `scripts/safety_filter.py` v1.1 |
 | Trained; not promoted (capability regression) | `MGFC-4B-v1.5` | `MedGuard-FC-Qwen3-4B-v1.5` | none | `models/qwen3-4b-v5-merged` |
 | Trained; not promoted (A2_low guardrail) | `MGFC-4B-v1.6` | `MedGuard-FC-Qwen3-4B-v1.6` | none | `models/qwen3-4b-v6-merged` |
 | Completed intermediate checkpoint | `MGFC-4B-v1.3-step200` | `MedGuard-FC-Qwen3-4B-v1.3-step200` | `4B-v3 ckpt200` | `models/qwen3-4b-v3-ckpt200-merged` |
