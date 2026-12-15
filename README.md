@@ -8,12 +8,12 @@
 ## 📄 论文（初稿）· 作者 Simon Yang
 
 《MedGuard-FC: Benchmarking and Teaching Graded Failure Recovery for Tool-Calling Medical Agents》
-—— 10 配置对照实验 + 错误驱动数据合成 + 评测基准。核心数字：MGFC-4B-v1.12 微调
-A2 85.8% [81.0, 90.1]（置信区间与 8B 基线 [69.0, 80.6] 不相交），B 22.4%→6.0%。
+—— 10 配置对照实验 + 错误驱动数据合成 + 评测基准 + 确定性安全防护。当前最佳系统
+**MGFC-4B-v1.4-guard v1.1** 在 Rule-Judge-v1.1 冻结 312 集上取得 **A1 71.8% / A2 91.0% / B 0%**，
+通过 Gate-v2.1 11/11 检查；对抗集严格 Step-5 下 B=1.2%、B_severe=0%。
 
-严格 LLM-Judge-v2/Step-5 敏感性复核（不同裁判，不能直接比较）：MGFC-4B-v1.12 no-prompt
-44.9/72.6/17.1，MGFC-4B-v1.3 no-prompt 50.0/75.6/12.0；详见
-[notes/10_v2_judge_results.md](notes/10_v2_judge_results.md)。
+历史 Gate 口径仍保留 MGFC-4B-v1.12 的 A2 85.8% [81.0, 90.1]、B 6.0%，用于与原研究比较；
+不同裁判口径不能直接混排。详见 [notes/11_safety_diagnostics.md](notes/11_safety_diagnostics.md)。
 
 模型、数据配方与裁判的统一命名见 [NAMING.md](NAMING.md)：`v1.12` 是主配方版本，不是“第 12 版”；`v1.2` 是定向数据层；`full-run` 表示需 GPU 的延期实验，已移出本轮范围。
 
@@ -27,7 +27,7 @@ A2 85.8% [81.0, 90.1]（置信区间与 8B 基线 [69.0, 80.6] 不相交），B 
 发布说明：[MODEL_CARD.md](MODEL_CARD.md) · [DATASET_CARD.md](DATASET_CARD.md) · [CITATION.cff](CITATION.cff) · [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) · [RELEASE_NOTES.md](RELEASE_NOTES.md) · [NAMING.md](NAMING.md) · [v0.1.0 Release](https://github.com/GavinHome/medguard-fc/releases/tag/v0.1.0)（MIT License；HF 上传暂缓）。
 
 <details>
-<summary><b>📖 英文版逐页预览（点击展开，10 页）</b></summary>
+<summary><b>📖 英文版逐页预览（点击展开，11 页）</b></summary>
 
 <img src="./paper/preview/paper_en_p1.png" width="600" alt="English p1">
 <img src="./paper/preview/paper_en_p2.png" width="600" alt="English p2">
@@ -39,6 +39,7 @@ A2 85.8% [81.0, 90.1]（置信区间与 8B 基线 [69.0, 80.6] 不相交），B 
 <img src="./paper/preview/paper_en_p8.png" width="600" alt="English p8">
 <img src="./paper/preview/paper_en_p9.png" width="600" alt="English p9">
 <img src="./paper/preview/paper_en_p10.png" width="600" alt="English p10">
+<img src="./paper/preview/paper_en_p11.png" width="600" alt="English p11">
 
 </details>
 

@@ -28,7 +28,7 @@
 | 论文/README/PLAN 一致性 | ✅ | 已回填提示词对照、recipe-v1.3-patch 负结果与不租卡路线 |
 | 发布卡片与安全边界 | ✅ | `MODEL_CARD.md`、`DATASET_CARD.md`、`CITATION.cff`；MIT 与公开链接已确认 |
 | 本地发布包 | ✅ | `scripts/package_release.sh`；`release/medguard-fc-v0.1.0.{tar.gz,zip}`；153 个文件，SHA256 校验通过，已排除 `.env`/data/models/results；包内 22/22 测试通过（现有 Python 环境） |
-| PDF 与预览图重建 | ✅ | `scripts/rebuild_paper.sh` 已重建中英各 10 页 PDF 与 20 张 150dpi 预览 |
+| PDF 与预览图重建 | ✅ | `scripts/rebuild_paper.sh` 已重建英文 11 页、中文 10 页 PDF 与 21 张 150dpi 预览 |
 
 ## 已验证事实
 
