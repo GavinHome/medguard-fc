@@ -28,7 +28,7 @@ This decision is recorded in `PLAN.md`, `README.md`, `NAMING.md`, `MODEL_CARD.md
 | MGFC-4B-v1.6 hard-negative patch | ✅ | Trained 300 steps; B=4.7% but A2/A2_low guardrails fail; not promoted |
 | MGFC-4B-v1.4-guard | ✅ | Gate-v2.1 11/11 pass with guard v1.1; A1 71.8% / A2 91.0% / B 0%; 312/312 repeat exact; strict adversarial drug-claim violations 17→1 |
 | Paper and cards updated | ✅ | `paper/paper_en.md`, `paper/paper_zh.md`, `MODEL_CARD.md`, `DATASET_CARD.md` |
-| PDFs and previews rebuilt | ✅ | English 10 pages, Chinese 10 pages, 20 previews |
+| PDFs and previews rebuilt | ✅ | English 11 pages, Chinese 10 pages, 21 previews |
 | Regression tests | ✅ | 45/45 pass in workspace and release package |
 | Artifact audit | ✅ | 83/83 pass; `evals/analysis/safety_diagnostics/audit.json` |
 | Release packaging | ✅ | Development package builds; 45/45 package tests pass; secrets/data/models excluded |
@@ -46,10 +46,10 @@ This decision is recorded in `PLAN.md`, `README.md`, `NAMING.md`, `MODEL_CARD.md
 
 ## Verification commands and results
 
-- `uv run python -m unittest discover -s tests -v` → 42 tests, OK.
+- `uv run python -m unittest discover -s tests -v` → 45 tests, OK.
 - `uv run python scripts/audit_artifacts.py ...` → 83 checks, 0 failed.
-- `./scripts/package_release.sh v0.1.0-dev <tmp>` → package built; 32 tests, OK.
-- `./scripts/rebuild_paper.sh` → 10 + 10 pages, 20 previews.
+- `./scripts/package_release.sh v0.1.0-dev <tmp>` → package built; 45 tests, OK.
+- `./scripts/rebuild_paper.sh` → 11 + 10 pages, 21 previews.
 - `git diff --check` → clean.
 
 ## Boundary

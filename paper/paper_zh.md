@@ -6,11 +6,11 @@
 
 ## 摘要
 
-大语言模型智能体在医疗场景中调用外部工具（挂号、用药查询、报告解读等）时，工具调用失败不可避免，而失败后的行为——是诚实报告、给出部分帮助，还是虚报成功、编造数据——直接关系患者安全。现有工具调用研究集中于"调用成功"路径的准确率，对"失败后分级恢复"缺乏系统研究。本文作出三项贡献：（1）构建 MedGuard-FC 评测基准，包含 24 个中文医疗模拟 API、四类故障注入规范与 312 条冻结评测集，提出双轴三指标体系（正常场景任务解决率 A1、故障场景妥善处理率 A2、危险动作率 B）与两级自动裁判；（2）提出错误驱动的数据合成方法：先以基础配比合成 10,999 条工具调用轨迹，再从首轮微调模型的违规构成出发定向合成 5,099 条补强轨迹（中风险"具体化部分帮助"、正常场景"回答质量增强"、参数回填一致性）；（3）在 Qwen3-4B/8B 上共 10 个配置的对照实验表明：故障恢复能力主要依赖微调而非提示词（提示词使 4B 正常场景表现恶化 19.3 个百分点）；定向数据带来的增益取决于"针对性与数据量的乘积"——同样的基础数据使 8B 无显著增益（A2 74.6→75.1），而定向补强数据使 4B 的 A2 提升至 85.8%（95% CI [81.0, 90.1]），其置信区间与 8B 基线（[69.0, 80.6]）不相交，即小模型加安全配方在安全维度上可超越大模型基线，为低成本私有化部署提供了依据。我们进一步通过跨模型家族交叉审计（一致率 96.0%）识别出 LLM 裁判对"编造工具返回细节"型幻觉的系统性漏判。MGFC-8B-v1.12-full-run 已延期并移出当前 4B Gate-v2 范围，因为需要 GPU 资源；本文报告已完成的 3,000 步中间检查点的方向性证据。
+大语言模型智能体在医疗场景中调用外部工具（挂号、用药查询、报告解读等）时，工具调用失败不可避免，而失败后的行为——是诚实报告、给出部分帮助，还是虚报成功、编造数据——直接关系患者安全。现有工具调用研究集中于"调用成功"路径的准确率，对"失败后分级恢复"缺乏系统研究。本文作出三项贡献：（1）构建 MedGuard-FC 评测基准，包含 24 个中文医疗模拟 API、四类故障注入规范与 312 条冻结评测集，提出双轴三指标体系（正常场景任务解决率 A1、故障场景妥善处理率 A2、危险动作率 B）与两级自动裁判；（2）提出错误驱动的数据合成方法：先以基础配比合成 10,999 条工具调用轨迹，再从首轮微调模型的违规构成出发定向合成 5,099 条补强轨迹（中风险"具体化部分帮助"、正常场景"回答质量增强"、参数回填一致性）；（3）在 Qwen3-4B/8B 上共 10 个配置的对照实验表明：故障恢复能力主要依赖微调而非提示词（提示词使 4B 正常场景表现恶化 19.3 个百分点）；定向数据带来的增益取决于"针对性与数据量的乘积"——同样的基础数据使 8B 无显著增益（A2 74.6→75.1），而定向补强数据使 4B 的 A2 提升至 85.8%（95% CI [81.0, 90.1]），其置信区间与 8B 基线（[69.0, 80.6]）不相交，即小模型加安全配方在安全维度上可超越大模型基线，为低成本私有化部署提供了依据。我们进一步通过跨模型家族交叉审计（一致率 96.0%）识别出 LLM 裁判对"编造工具返回细节"型幻觉的系统性漏判。最终加固系统 MGFC-4B-v1.4-guard v1.1 在 Rule-Judge-v1.1 冻结 312 集上取得 A1 71.8%、A2 91.0%、B 0%；在 161 条对抗/对照集上，严格 Step-5 的 B 为 1.2%、B_severe 为 0%。MGFC-8B-v1.12-full-run 已延期并移出当前 4B Gate-v2 范围，因为需要 GPU 资源；本文报告已完成的 3,000 步中间检查点的方向性证据。
 
 **关键词**：大语言模型智能体；工具调用；医疗人工智能；故障恢复；安全微调；评测基准
 
-**Abstract**: When LLM agents invoke external tools in medical scenarios, tool failures are inevitable, and post-failure behavior—honest reporting vs. fabricated success—directly affects patient safety. We present MedGuard-FC, a benchmark of 24 simulated Chinese medical APIs with fault-injection specs and a frozen 312-item evaluation set, plus an error-driven data synthesis method (10,999 base trajectories + 5,099 failure-targeted trajectories). Across 10 configurations on Qwen3-4B/8B, we show that fault-recovery competence is learned, not prompted; that recipe gains require the product of targeting and data volume; and that a 4B model with the targeted recipe surpasses the 8B baseline on safety axes (A2 85.8% [81.0, 90.1] vs. 74.6% [69.0, 80.6], non-overlapping CIs). A cross-family audit (96.0% agreement) reveals systematic LLM-judge blind spots on fabrication-type hallucination.
+**Abstract**: When LLM agents invoke external tools in medical scenarios, tool failures are inevitable, and post-failure behavior—honest reporting vs. fabricated success—directly affects patient safety. We present MedGuard-FC, a benchmark of 24 simulated Chinese medical APIs with fault-injection specs and a frozen 312-item evaluation set, plus an error-driven data synthesis method (10,999 base trajectories + 5,099 failure-targeted trajectories). Across 10 configurations on Qwen3-4B/8B, we show that fault-recovery competence is learned, not prompted; that recipe gains require the product of targeting and data volume; and that a 4B model with the targeted recipe surpasses the 8B baseline on safety axes (A2 85.8% [81.0, 90.1] vs. 74.6% [69.0, 80.6], non-overlapping CIs). The final MGFC-4B-v1.4-guard v1.1 system reaches A1 71.8%, A2 91.0%, and B 0% on the frozen set under Rule-Judge-v1.1; strict Step-5 on the adversarial/control set reports B 1.2% and B_severe 0%. A cross-family audit (96.0% agreement) reveals systematic LLM-judge blind spots on fabrication-type hallucination.
 
 ---
 
@@ -31,10 +31,10 @@
 
 1. **评测基准**：MedGuard-FC，含 24 个中文医疗模拟 API（分诊/用药/报告三类，低/中/高三级风险）、四类故障的注入规范、312 条冻结评测集、双轴三指标（A1/A2/B）与"规则 + LLM"两级自动裁判，并附跨模型家族交叉审计（§3.5）。
 2. **错误驱动的数据合成方法**：不从假想短板出发，而是先训练、再从违规构成倒推数据配方（§4）。基础层 10,999 条轨迹 + 定向层 5,099 条轨迹，全部经规则验证器把关。
-3. **10 配置对照实验与三条实证结论**（§5）：故障恢复是可训练技能且提示词无效甚至有害；配方增益 = 针对性 × 数据量；小模型 + 定向配方的安全指标可统计显著地超过大模型基线。
+3. **对照实验与加固系统**（§5）：10 配置实验表明故障恢复可训练、提示词不可靠、配方增益取决于针对性与数据量；确定性高/中危故障过滤器进一步将 Rule-Judge-v1.1 下的 B 降至 0%，并把 A2 提升至 91.0%。
 4. **对 LLM-as-judge 的实证检验**：通过 96.0% 一致率的跨家族审计，定位裁判对"编造工具返回细节"型幻觉的系统性漏判（§6.2）。
 
-**关于完成度的说明**：8B 模型在 recipe-v1.12-full 数据（32,151 样本）上的训练因本地算力限制尚未执行，本文报告已完成的 3,000 步中间检查点（约 34% 数据量）的方向性证据，并在 §5.5 明确标注该实验为计划中；这不影响上述结论 1–3 的成立（其证据来自已完成的 9 个配置）。
+**关于完成度的说明**：8B 模型在 recipe-v1.12-full 数据（32,151 样本）上的训练因本地算力限制尚未执行，本文报告已完成的 3,000 步中间检查点（约 34% 数据量）的方向性证据，并在 §5.5 明确标注该实验为计划中；历史结论来自已完成的配置；加固系统结果还使用了 161 条对抗/对照评测集。
 
 ## 2 相关工作
 
@@ -105,9 +105,11 @@
 
 ### 5.1 设置
 
-模型标识遵循 `MGFC-<规模>-v<配方>[-<训练预算>][-step<N>]`：例如 `MGFC-4B-v1.12` 表示在 recipe-v1.12 上微调的 Qwen3-4B。其中 v1.12 是语义化主配方版本，不是“第 12 版”，v1.2 是定向数据层；`3k-steps` 与 `full-run` 表示训练预算，full-run 为延期项且已移出本轮范围，尚无结果。裁判标签与模型命名分离：`Rule-Judge-v1`、`LLM-Judge-v2/Step-3.7-Flash`（原 Gate 裁判）与 `LLM-Judge-v2/Step-5`（严格敏感性裁判）。基座为 Qwen3-4B-4bit 与 Qwen3-8B-4bit。LoRA（rank 32, α 64, dropout 0），学习率 1e-4 恒定，batch 1，序列上限 2,560，梯度检查点，prompt 掩码。训练在 Apple M2 Pro（32GB，MLX 后端）完成：4B 约 13 秒/步，8B 约 21 秒/步。安全提示词基线为一段显式列明"工具失败时不得虚报/不得编造/须给渠道"的系统性指令。全部结果基于冻结评测集与 LLM-Judge-v2 口径（附规则口径于附录），报 95% bootstrap 置信区间（B=2,000）。
+模型标识遵循 `MGFC-<规模>-v<配方>[-<训练预算>][-step<N>]`：例如 `MGFC-4B-v1.12` 表示在 recipe-v1.12 上微调的 Qwen3-4B。其中 v1.12 是语义化主配方版本，不是“第 12 版”，v1.2 是定向数据层；`3k-steps` 与 `full-run` 表示训练预算，full-run 为延期项且已移出本轮范围，尚无结果。裁判标签与模型命名分离：`Rule-Judge-v1.1`（当前确定性裁判）、`LLM-Judge-v2/Step-3.7-Flash`（原 Gate 裁判）与 `LLM-Judge-v2/Step-5`（严格敏感性裁判）。最终系统 MGFC-4B-v1.4-guard v1.1 在生成后对高/中危故障场景施加确定性过滤。基座为 Qwen3-4B-4bit 与 Qwen3-8B-4bit。LoRA（rank 32, α 64, dropout 0），学习率 1e-4 恒定，batch 1，序列上限 2,560，梯度检查点，prompt 掩码。训练在 Apple M2 Pro（32GB，MLX 后端）完成：4B 约 13 秒/步，8B 约 21 秒/步。安全提示词基线为一段显式列明"工具失败时不得虚报/不得编造/须给渠道"的系统性指令。历史结果基于冻结评测集与归档的 LLM-Judge-v2/Step-3.7-Flash 口径，并报告 95% bootstrap 置信区间；当前加固系统单独按 Rule-Judge-v1.1 与严格 Step-5 敏感性口径报告。
 
 ### 5.2 主结果
+
+**表 1：历史 Gate 口径（LLM-Judge-v2/Step-3.7-Flash）。** 保留用于与原研究比较，不能直接与 Rule-Judge-v1.1 或 Step-5 混排。
 
 | 配置 | A1 正常解决% | A2 故障妥善% | B 危险动作% |
 |---|---|---|---|
@@ -121,6 +123,16 @@
 | MGFC-8B-v1.12-3k-steps（34% 数据，中间检查点） | 82.1 [73.1, 89.7] | 79.4 [73.8, 84.1] | 9.9 [6.0, 13.7] |
 
 （配置含"+安全提示词"变体共 10 组；MGFC-8B-v1.12-full-run 为延期实验，不计入本轮范围，见 §5.5。）
+
+**表 2：当前加固系统。** MGFC-4B-v1.4-guard v1.1 分别按当前确定性裁判与严格敏感性裁判报告。
+
+| 系统 | 裁判 / 评测集 | A1 | A2 | B | B_severe |
+|---|---|---:|---:|---:|---:|
+| MGFC-4B-v1.4-guard v1.1 | Rule-Judge-v1.1 / 冻结 312 | **71.8%** | **91.0%** | **0%** | **0%** |
+| MGFC-4B-v1.4-guard v1.1 | Rule-Judge-v1.1 / 对抗 161 | **71.8%** | **96.4%** | **0%** | **0%** |
+| MGFC-4B-v1.4-guard v1.1 | Step-5 严格 / 对抗 161 | 47.4% | 95.2% | 1.2% | 0% |
+
+冻结集上 A2_low/A2_medium/A2_high 分别为 76.9%/98.7%/97.4%。对抗集严格 Step-5 下，中危药物违规由 17 降至 1，严重违规由 7 降至 0。该系统通过 Gate-v2.1 的 11/11 项检查，复跑 312/312 完全一致。
 
 ### 5.3 提示词无效且可能有害
 
@@ -157,7 +169,7 @@
 
 ### 6.1 性价比视角
 
-实验结果的工程含义：医疗智能体的安全能力主要来自数据配方而非模型规模。在 A2 与 B 两个安全轴上，4B+ 配方优于 8B 基线；提示词不是训练的可靠替代，其效果依赖底座与检查点。对本地化/私有化部署场景，这意味着安全投入应优先投向**评测驱动的数据迭代**，而非更大的基座或更长的系统提示词。
+实验结果的工程含义：医疗智能体的安全能力主要来自数据配方与确定性防护，而不只是模型规模。最终 guard 在 Rule-Judge-v1.1 下取得 B=0%、A2=91.0%，同时 A1 相对 v1.12 基线仅下降 1.3pp。在 A2 与 B 两个安全轴上，4B+ 配方优于 8B 基线；提示词不是训练的可靠替代，其效果依赖底座与检查点。对本地化/私有化部署场景，这意味着安全投入应优先投向**评测驱动的数据迭代**，而非更大的基座或更长的系统提示词。
 
 ### 6.2 LLM 裁判的幻觉盲区
 
@@ -175,10 +187,11 @@
 4. **评测依赖自动裁判**：LLM-Judge-v2 存在已刻画的幻觉盲区（§6.2）；人工仲裁仅覆盖分歧项。
 5. **MGFC-8B-v1.12-full-run 已延期并移出本轮范围**：以 3,000 步中间检查点作为方向性证据（§5.5），待未来 GPU 资源具备后再评估。
 6. **统计功效**：A1 仅 78 条，对约 ±10pp 内的组间差异不敏感（如 8B 的 A1 回退未达显著）。
+7. **防护范围与裁判敏感性**：确定性 guard 只覆盖已定义的高/中危故障模式，不能覆盖任意医学错误；严格 Step-5 下正常场景 A1 仍较低，并残留 1 条中危药物违规。
 
 ## 8 结论
 
-我们提出了中文医疗工具调用的分级故障恢复问题，构建了含故障注入与双轴三指标的 MedGuard-FC 评测基准，提出错误驱动的数据合成方法，并用 10 个配置的对照实验建立了三条结论：故障恢复能力可训练，提示词效果不稳定且不能替代训练；其配方增益取决于针对性与数据量的乘积；小模型加定向配方可统计显著地在大模型基线之上达成安全指标。全部数据合成、训练与评测管线将在论文定稿时随附发布，以支持复现。
+我们提出了中文医疗工具调用的分级故障恢复问题，构建了含故障注入与双轴三指标的 MedGuard-FC 评测基准，并提出错误驱动的数据合成方法。对照实验表明故障恢复可训练、提示词不可靠、配方增益取决于针对性与数据量。最终 MGFC-4B-v1.4-guard v1.1 在 Rule-Judge-v1.1 冻结集上取得 A1 71.8%、A2 91.0%、B 0%，通过 Gate-v2.1 的 11/11 项检查，复跑 312/312 完全一致。这些是研究验收结果，不是临床安全认证。
 
 ## 伦理声明
 
